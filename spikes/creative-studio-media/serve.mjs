@@ -1,0 +1,3 @@
+import { createServer } from 'node:http'; import { createReadStream,statSync } from 'node:fs'; import { resolve,extname,sep } from 'node:path';
+const root=process.cwd(),types={'.html':'text/html','.css':'text/css','.mjs':'text/javascript','.js':'text/javascript','.svg':'image/svg+xml'};
+createServer((req,res)=>{try{const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);const path=resolve(root,'.'+pathname);if(path!==root&&!path.startsWith(root+sep))throw Error();if(!statSync(path).isFile())throw Error();res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream','Cache-Control':'no-store'});createReadStream(path).pipe(res)}catch{res.writeHead(404).end()}}).listen(4174,'127.0.0.1');
