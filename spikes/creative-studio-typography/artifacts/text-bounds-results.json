@@ -1,0 +1,1853 @@
+{
+  "toleranceLogicalPx": 1,
+  "boundsResults": [
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "intro",
+      "lineIndex": "0",
+      "text": "Девять шагов: ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 145.42776639344262,
+        "right": 394.01895491803276,
+        "bottom": 192.14907786885246
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 134.97694672131146,
+        "right": 449.96157786885243,
+        "bottom": 377.95850409836066
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "intro",
+      "lineIndex": "1",
+      "text": "вырежьте круги, ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 197.48975409836066,
+        "right": 433.74743852459017,
+        "bottom": 244.2110655737705
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 134.97694672131146,
+        "right": 449.96157786885243,
+        "bottom": 377.95850409836066
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "intro",
+      "lineIndex": "2",
+      "text": "приклейте ушки, ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 249.59016393442622,
+        "right": 437.78176229508193,
+        "bottom": 296.3114754098361
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 134.97694672131146,
+        "right": 449.96157786885243,
+        "bottom": 377.95850409836066
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "intro",
+      "lineIndex": "3",
+      "text": "добавьте ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 301.65215163934425,
+        "right": 285.13063524590166,
+        "bottom": 348.3734631147541
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 134.97694672131146,
+        "right": 449.96157786885243,
+        "bottom": 377.95850409836066
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "0",
+      "text": "улыбку и ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 442.4308401639344,
+        "right": 284.8232581967213,
+        "bottom": 489.15215163934425
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "1",
+      "text": "украсьте ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 494.49282786885243,
+        "right": 274.44928278688525,
+        "bottom": 541.2141393442623
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "2",
+      "text": "поделку ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 546.593237704918,
+        "right": 263.19159836065575,
+        "bottom": 593.3145491803278
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "3",
+      "text": "яркими ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 598.655225409836,
+        "right": 245.51741803278688,
+        "bottom": 645.3765368852459
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "4",
+      "text": "звёздами. ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 650.7556352459017,
+        "right": 301.15266393442624,
+        "bottom": 697.4769467213115
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "5",
+      "text": "Каждый шаг ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 702.8176229508197,
+        "right": 346.7981557377049,
+        "bottom": 749.5389344262295
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "6",
+      "text": "можно ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 754.9180327868852,
+        "right": 228.07377049180326,
+        "bottom": 801.639344262295
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "7",
+      "text": "выполнять ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 806.9800204918033,
+        "right": 326.2423155737705,
+        "bottom": 853.7013319672132
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "8",
+      "text": "вместе с ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 859.0420081967213,
+        "right": 273.1045081967213,
+        "bottom": 905.7633196721312
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "9",
+      "text": "ребёнком.",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 911.1424180327868,
+        "right": 291.39344262295083,
+        "bottom": 957.8637295081967
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "library",
+      "flowBox": "intro",
+      "lineIndex": "0",
+      "text": "Nine steps: cut ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 145.42776639344262,
+        "right": 392.7126024590164,
+        "bottom": 192.14907786885246
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 134.97694672131146,
+        "right": 449.96157786885243,
+        "bottom": 377.95850409836066
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "library",
+      "flowBox": "intro",
+      "lineIndex": "1",
+      "text": "the circles, glue ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 197.48975409836066,
+        "right": 409.1188524590164,
+        "bottom": 244.2110655737705
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 134.97694672131146,
+        "right": 449.96157786885243,
+        "bottom": 377.95850409836066
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "library",
+      "flowBox": "intro",
+      "lineIndex": "2",
+      "text": "on the ears, add ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 249.59016393442622,
+        "right": 413.7295081967213,
+        "bottom": 296.3114754098361
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 134.97694672131146,
+        "right": 449.96157786885243,
+        "bottom": 377.95850409836066
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "library",
+      "flowBox": "intro",
+      "lineIndex": "3",
+      "text": "a smile, and ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 301.65215163934425,
+        "right": 332.08247950819674,
+        "bottom": 348.3734631147541
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 134.97694672131146,
+        "right": 449.96157786885243,
+        "bottom": 377.95850409836066
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "0",
+      "text": "decorate the ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 442.4308401639344,
+        "right": 341.38063524590166,
+        "bottom": 489.15215163934425
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "1",
+      "text": "craft with ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 494.49282786885243,
+        "right": 278.3299180327869,
+        "bottom": 541.2141393442623
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "2",
+      "text": "bright stars. ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 546.593237704918,
+        "right": 334.34938524590166,
+        "bottom": 593.3145491803278
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "3",
+      "text": "Every step ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 598.655225409836,
+        "right": 304.11116803278685,
+        "bottom": 645.3765368852459
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "4",
+      "text": "can be done ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 650.7556352459017,
+        "right": 336.69313524590166,
+        "bottom": 697.4769467213115
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "5",
+      "text": "together with ",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 702.8176229508197,
+        "right": 355.2894467213115,
+        "bottom": 749.5389344262295
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "6",
+      "text": "a child.",
+      "measured": {
+        "left": 79.95645491803279,
+        "top": 754.9180327868852,
+        "right": 224.69262295081967,
+        "bottom": 801.639344262295
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "intro",
+      "lineIndex": "0",
+      "text": "תשעה שלבים: גזרו ",
+      "measured": {
+        "left": 103.9702868852459,
+        "top": 145.42776639344262,
+        "right": 441.9697745901639,
+        "bottom": 192.14907786885246
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 134.97694672131146,
+        "right": 449.96157786885243,
+        "bottom": 377.95850409836066
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "intro",
+      "lineIndex": "1",
+      "text": "עיגולים, הדביקו ",
+      "measured": {
+        "left": 164.02407786885246,
+        "top": 197.48975409836066,
+        "right": 441.9697745901639,
+        "bottom": 244.2110655737705
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 134.97694672131146,
+        "right": 449.96157786885243,
+        "bottom": 377.95850409836066
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "intro",
+      "lineIndex": "2",
+      "text": "אוזניים, הוסיפו חיוך ",
+      "measured": {
+        "left": 95.94006147540983,
+        "top": 249.59016393442622,
+        "right": 441.9697745901639,
+        "bottom": 296.3114754098361
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 134.97694672131146,
+        "right": 449.96157786885243,
+        "bottom": 377.95850409836066
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "intro",
+      "lineIndex": "3",
+      "text": "וקשטו את היצירה ",
+      "measured": {
+        "left": 132.9405737704918,
+        "top": 301.65215163934425,
+        "right": 441.9697745901639,
+        "bottom": 348.3734631147541
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 134.97694672131146,
+        "right": 449.96157786885243,
+        "bottom": 377.95850409836066
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "0",
+      "text": "בכוכבים ",
+      "measured": {
+        "left": 229.11116803278688,
+        "top": 442.4308401639344,
+        "right": 378.9574795081967,
+        "bottom": 489.15215163934425
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "1",
+      "text": "צבעוניים. כל ",
+      "measured": {
+        "left": 157.72284836065575,
+        "top": 494.49282786885243,
+        "right": 378.9574795081967,
+        "bottom": 541.2141393442623
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "2",
+      "text": "שלב אפשר ",
+      "measured": {
+        "left": 179.50819672131146,
+        "top": 546.593237704918,
+        "right": 378.9574795081967,
+        "bottom": 593.3145491803278
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "3",
+      "text": "לעשות יחד עם ",
+      "measured": {
+        "left": 121.60604508196721,
+        "top": 598.655225409836,
+        "right": 378.9574795081967,
+        "bottom": 645.3765368852459
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "4",
+      "text": "ילד בן 7 (with ",
+      "measured": {
+        "left": 119.87704918032787,
+        "top": 650.7556352459017,
+        "right": 131.55737704918033,
+        "bottom": 697.4769467213115
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "4",
+      "text": "ילד בן 7 (with ",
+      "measured": {
+        "left": 131.55737704918033,
+        "top": 650.7556352459017,
+        "right": 215.54815573770492,
+        "bottom": 697.4769467213115
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "4",
+      "text": "ילד בן 7 (with ",
+      "measured": {
+        "left": 215.54815573770492,
+        "top": 650.7556352459017,
+        "right": 241.2141393442623,
+        "bottom": 697.4769467213115
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "4",
+      "text": "ילד בן 7 (with ",
+      "measured": {
+        "left": 241.2141393442623,
+        "top": 650.7556352459017,
+        "right": 264.5747950819672,
+        "bottom": 697.4769467213115
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "4",
+      "text": "ילד בן 7 (with ",
+      "measured": {
+        "left": 264.5747950819672,
+        "top": 650.7556352459017,
+        "right": 378.9574795081967,
+        "bottom": 697.4769467213115
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "5",
+      "text": "glue).",
+      "measured": {
+        "left": 266.9185450819672,
+        "top": 702.8176229508197,
+        "right": 292.5845286885246,
+        "bottom": 749.5389344262295
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "library",
+      "flowBox": "steps",
+      "lineIndex": "5",
+      "text": "glue).",
+      "measured": {
+        "left": 292.5845286885246,
+        "top": 702.8176229508197,
+        "right": 378.9574795081967,
+        "bottom": 749.5389344262295
+      },
+      "allowed": {
+        "left": 71.96465163934425,
+        "top": 431.98002049180326,
+        "right": 386.94928278688525,
+        "bottom": 1079.969262295082
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "pinterest",
+      "flowBox": "intro",
+      "lineIndex": "0",
+      "text": "Девять шагов: ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 160.6898907103825,
+        "right": 401.9808743169399,
+        "bottom": 207.13797814207652
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 149.97438524590163,
+        "right": 499.9573087431694,
+        "bottom": 419.953893442623
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "pinterest",
+      "flowBox": "intro",
+      "lineIndex": "1",
+      "text": "вырежьте круги, ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 212.77322404371586,
+        "right": 441.6837431693989,
+        "bottom": 259.22131147540983
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 149.97438524590163,
+        "right": 499.9573087431694,
+        "bottom": 419.953893442623
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "pinterest",
+      "flowBox": "intro",
+      "lineIndex": "2",
+      "text": "приклейте ушки, ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 264.85655737704917,
+        "right": 445.739412568306,
+        "bottom": 311.30464480874315
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 149.97438524590163,
+        "right": 499.9573087431694,
+        "bottom": 419.953893442623
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "pinterest",
+      "flowBox": "intro",
+      "lineIndex": "3",
+      "text": "добавьте улыбку ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 316.93989071038254,
+        "right": 460.4252049180328,
+        "bottom": 363.3879781420765
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 149.97438524590163,
+        "right": 499.9573087431694,
+        "bottom": 419.953893442623
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "0",
+      "text": "и украсьте ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 490.69330601092895,
+        "right": 319.885587431694,
+        "bottom": 537.141393442623
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "1",
+      "text": "поделку ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 542.7766393442623,
+        "right": 271.1748633879781,
+        "bottom": 589.2247267759562
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "2",
+      "text": "яркими ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 594.8599726775957,
+        "right": 253.50068306010928,
+        "bottom": 641.3080601092896
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "3",
+      "text": "звёздами. ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 646.943306010929,
+        "right": 309.12739071038254,
+        "bottom": 693.391393442623
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "4",
+      "text": "Каждый шаг ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 699.0266393442623,
+        "right": 354.7643442622951,
+        "bottom": 745.4747267759564
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "5",
+      "text": "можно ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 751.1099726775957,
+        "right": 236.03995901639345,
+        "bottom": 797.5580601092896
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "6",
+      "text": "выполнять ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 803.1506147540983,
+        "right": 334.22984972677597,
+        "bottom": 849.5987021857924
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "7",
+      "text": "вместе с ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 855.2339480874317,
+        "right": 281.0792349726776,
+        "bottom": 901.6820355191257
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "8",
+      "text": "ребёнком.",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 907.3172814207651,
+        "right": 299.39378415300547,
+        "bottom": 953.765368852459
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "pinterest",
+      "flowBox": "intro",
+      "lineIndex": "0",
+      "text": "Nine steps: cut the ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 160.6898907103825,
+        "right": 475.3244535519126,
+        "bottom": 207.13797814207652
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 149.97438524590163,
+        "right": 499.9573087431694,
+        "bottom": 419.953893442623
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "pinterest",
+      "flowBox": "intro",
+      "lineIndex": "1",
+      "text": "circles, glue on the ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 212.77322404371586,
+        "right": 480.0204918032787,
+        "bottom": 259.22131147540983
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 149.97438524590163,
+        "right": 499.9573087431694,
+        "bottom": 419.953893442623
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "pinterest",
+      "flowBox": "intro",
+      "lineIndex": "2",
+      "text": "ears, add a smile, ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 264.85655737704917,
+        "right": 449.79508196721315,
+        "bottom": 311.30464480874315
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 149.97438524590163,
+        "right": 499.9573087431694,
+        "bottom": 419.953893442623
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "pinterest",
+      "flowBox": "intro",
+      "lineIndex": "3",
+      "text": "and decorate the ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 316.93989071038254,
+        "right": 435.66427595628414,
+        "bottom": 363.3879781420765
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 149.97438524590163,
+        "right": 499.9573087431694,
+        "bottom": 419.953893442623
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "0",
+      "text": "craft with bright ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 490.69330601092895,
+        "right": 416.9228142076503,
+        "bottom": 537.141393442623
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "1",
+      "text": "stars. Every ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 542.7766393442623,
+        "right": 337.77322404371586,
+        "bottom": 589.2247267759562
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "2",
+      "text": "step can be ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 594.8599726775957,
+        "right": 330.6864754098361,
+        "bottom": 641.3080601092896
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "3",
+      "text": "done together ",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 646.943306010929,
+        "right": 379.5679644808743,
+        "bottom": 693.391393442623
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "4",
+      "text": "with a child.",
+      "measured": {
+        "left": 87.94398907103826,
+        "top": 699.0266393442623,
+        "right": 328.29576502732243,
+        "bottom": 745.4747267759564
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "pinterest",
+      "flowBox": "intro",
+      "lineIndex": "0",
+      "text": "תשעה שלבים: גזרו ",
+      "measured": {
+        "left": 154.03005464480876,
+        "top": 160.6898907103825,
+        "right": 491.974043715847,
+        "bottom": 207.13797814207652
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 149.97438524590163,
+        "right": 499.9573087431694,
+        "bottom": 419.953893442623
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "pinterest",
+      "flowBox": "intro",
+      "lineIndex": "1",
+      "text": "עיגולים, הדביקו ",
+      "measured": {
+        "left": 214.0539617486339,
+        "top": 212.77322404371586,
+        "right": 491.974043715847,
+        "bottom": 259.22131147540983
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 149.97438524590163,
+        "right": 499.9573087431694,
+        "bottom": 419.953893442623
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "pinterest",
+      "flowBox": "intro",
+      "lineIndex": "2",
+      "text": "אוזניים, הוסיפו חיוך ",
+      "measured": {
+        "left": 145.96140710382514,
+        "top": 264.85655737704917,
+        "right": 491.974043715847,
+        "bottom": 311.30464480874315
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 149.97438524590163,
+        "right": 499.9573087431694,
+        "bottom": 419.953893442623
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "pinterest",
+      "flowBox": "intro",
+      "lineIndex": "3",
+      "text": "וקשטו את היצירה ",
+      "measured": {
+        "left": 183.01741803278688,
+        "top": 316.93989071038254,
+        "right": 491.974043715847,
+        "bottom": 363.3879781420765
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 149.97438524590163,
+        "right": 499.9573087431694,
+        "bottom": 419.953893442623
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "0",
+      "text": "בכוכבים צבעוניים. ",
+      "measured": {
+        "left": 104.08128415300547,
+        "top": 490.69330601092895,
+        "right": 421.9603825136612,
+        "bottom": 537.141393442623
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "1",
+      "text": "כל שלב אפשר ",
+      "measured": {
+        "left": 169.44159836065575,
+        "top": 542.7766393442623,
+        "right": 421.9603825136612,
+        "bottom": 589.2247267759562
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "2",
+      "text": "לעשות יחד עם ילד ",
+      "measured": {
+        "left": 97.5922131147541,
+        "top": 594.8599726775957,
+        "right": 421.9603825136612,
+        "bottom": 641.3080601092896
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "3",
+      "text": "בן 7 (with glue).",
+      "measured": {
+        "left": 117.91325136612022,
+        "top": 646.943306010929,
+        "right": 143.5706967213115,
+        "bottom": 693.391393442623
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "3",
+      "text": "בן 7 (with glue).",
+      "measured": {
+        "left": 143.5706967213115,
+        "top": 646.943306010929,
+        "right": 325.5635245901639,
+        "bottom": 693.391393442623
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "3",
+      "text": "בן 7 (with glue).",
+      "measured": {
+        "left": 325.5635245901639,
+        "top": 646.943306010929,
+        "right": 351.2209699453552,
+        "bottom": 693.391393442623
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "3",
+      "text": "בן 7 (with glue).",
+      "measured": {
+        "left": 351.2209699453552,
+        "top": 646.943306010929,
+        "right": 374.6157786885246,
+        "bottom": 693.391393442623
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he",
+      "profile": "pinterest",
+      "flowBox": "steps",
+      "lineIndex": "3",
+      "text": "בן 7 (with glue).",
+      "measured": {
+        "left": 374.6157786885246,
+        "top": 646.943306010929,
+        "right": 421.9603825136612,
+        "bottom": 693.391393442623
+      },
+      "allowed": {
+        "left": 79.96072404371584,
+        "top": 479.9778005464481,
+        "right": 429.9436475409836,
+        "bottom": 1199.9658469945355
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-a",
+      "lineIndex": "0",
+      "text": "בשלב 12 (עם ",
+      "measured": {
+        "left": 144.54405737704917,
+        "top": 226.421618852459,
+        "right": 230.37909836065575,
+        "bottom": 273.14293032786884
+      },
+      "allowed": {
+        "left": 89.98463114754098,
+        "top": 215.97079918032787,
+        "right": 395.97848360655735,
+        "bottom": 512.9354508196722
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-a",
+      "lineIndex": "0",
+      "text": "בשלב 12 (עם ",
+      "measured": {
+        "left": 230.37909836065575,
+        "top": 226.421618852459,
+        "right": 277.1004098360656,
+        "bottom": 273.14293032786884
+      },
+      "allowed": {
+        "left": 89.98463114754098,
+        "top": 215.97079918032787,
+        "right": 395.97848360655735,
+        "bottom": 512.9354508196722
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-a",
+      "lineIndex": "0",
+      "text": "בשלב 12 (עם ",
+      "measured": {
+        "left": 277.1004098360656,
+        "top": 226.421618852459,
+        "right": 387.98668032786884,
+        "bottom": 273.14293032786884
+      },
+      "allowed": {
+        "left": 89.98463114754098,
+        "top": 215.97079918032787,
+        "right": 395.97848360655735,
+        "bottom": 512.9354508196722
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-a",
+      "lineIndex": "1",
+      "text": "glue) מוסיפים ",
+      "measured": {
+        "left": 127.36936475409836,
+        "top": 278.483606557377,
+        "right": 301.61372950819674,
+        "bottom": 325.20491803278685
+      },
+      "allowed": {
+        "left": 89.98463114754098,
+        "top": 215.97079918032787,
+        "right": 395.97848360655735,
+        "bottom": 512.9354508196722
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-a",
+      "lineIndex": "1",
+      "text": "glue) מוסיפים ",
+      "measured": {
+        "left": 301.61372950819674,
+        "top": 278.483606557377,
+        "right": 387.98668032786884,
+        "bottom": 325.20491803278685
+      },
+      "allowed": {
+        "left": 89.98463114754098,
+        "top": 215.97079918032787,
+        "right": 395.97848360655735,
+        "bottom": 512.9354508196722
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-a",
+      "lineIndex": "2",
+      "text": "3 כוכבים, פסיק ",
+      "measured": {
+        "left": 118.0327868852459,
+        "top": 330.5840163934426,
+        "right": 364.6260245901639,
+        "bottom": 377.30532786885243
+      },
+      "allowed": {
+        "left": 89.98463114754098,
+        "top": 215.97079918032787,
+        "right": 395.97848360655735,
+        "bottom": 512.9354508196722
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-a",
+      "lineIndex": "2",
+      "text": "3 כוכבים, פסיק ",
+      "measured": {
+        "left": 364.6260245901639,
+        "top": 330.5840163934426,
+        "right": 387.98668032786884,
+        "bottom": 377.30532786885243
+      },
+      "allowed": {
+        "left": 89.98463114754098,
+        "top": 215.97079918032787,
+        "right": 395.97848360655735,
+        "bottom": 512.9354508196722
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-a",
+      "lineIndex": "3",
+      "text": "ונקודה. אחר כך ",
+      "measured": {
+        "left": 114.45952868852459,
+        "top": 382.64600409836066,
+        "right": 387.98668032786884,
+        "bottom": 429.3673155737705
+      },
+      "allowed": {
+        "left": 89.98463114754098,
+        "top": 215.97079918032787,
+        "right": 395.97848360655735,
+        "bottom": 512.9354508196722
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-a",
+      "lineIndex": "4",
+      "text": "כותבים ",
+      "measured": {
+        "left": 254.66188524590163,
+        "top": 434.74641393442624,
+        "right": 387.98668032786884,
+        "bottom": 481.4677254098361
+      },
+      "allowed": {
+        "left": 89.98463114754098,
+        "top": 215.97079918032787,
+        "right": 395.97848360655735,
+        "bottom": 512.9354508196722
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-b",
+      "lineIndex": "0",
+      "text": "LapLapLa ",
+      "measured": {
+        "left": 555.9298155737705,
+        "top": 712.4231557377049,
+        "right": 567.610143442623,
+        "bottom": 759.1444672131147
+      },
+      "allowed": {
+        "left": 503.9830942622951,
+        "top": 701.9723360655737,
+        "right": 773.9754098360655,
+        "bottom": 1025.9477459016393
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-b",
+      "lineIndex": "0",
+      "text": "LapLapLa ",
+      "measured": {
+        "left": 567.610143442623,
+        "top": 712.4231557377049,
+        "right": 765.983606557377,
+        "bottom": 759.1444672131147
+      },
+      "allowed": {
+        "left": 503.9830942622951,
+        "top": 701.9723360655737,
+        "right": 773.9754098360655,
+        "bottom": 1025.9477459016393
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-b",
+      "lineIndex": "1",
+      "text": "בזהירות — ",
+      "measured": {
+        "left": 560.1946721311475,
+        "top": 764.485143442623,
+        "right": 765.983606557377,
+        "bottom": 811.2064549180328
+      },
+      "allowed": {
+        "left": 503.9830942622951,
+        "top": 701.9723360655737,
+        "right": 773.9754098360655,
+        "bottom": 1025.9477459016393
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-b",
+      "lineIndex": "2",
+      "text": "והסיפור ",
+      "measured": {
+        "left": 621.7853483606557,
+        "top": 816.5855532786885,
+        "right": 765.983606557377,
+        "bottom": 863.3068647540983
+      },
+      "allowed": {
+        "left": 503.9830942622951,
+        "top": 701.9723360655737,
+        "right": 773.9754098360655,
+        "bottom": 1025.9477459016393
+      },
+      "tolerance": 1,
+      "pass": true
+    },
+    {
+      "locale": "he-complex",
+      "profile": "library",
+      "flowBox": "story-b",
+      "lineIndex": "3",
+      "text": "ממשיך!",
+      "measured": {
+        "left": 635.6941598360655,
+        "top": 868.6475409836065,
+        "right": 765.983606557377,
+        "bottom": 915.3688524590164
+      },
+      "allowed": {
+        "left": 503.9830942622951,
+        "top": 701.9723360655737,
+        "right": 773.9754098360655,
+        "bottom": 1025.9477459016393
+      },
+      "tolerance": 1,
+      "pass": true
+    }
+  ]
+}
