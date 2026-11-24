@@ -1,4 +1,4 @@
-import type { Locale, RenderProfile, TextRegion, TypographyIntent } from "./contracts.js";
+import type { Locale, RenderProfile, TextRegion, TypographyIntent } from "./contracts";
 
 export const libraryProfile: RenderProfile = { id: "library", width: 900, height: 1350, devicePixelRatio: 1, engineVersion: "spike-dom-v1", requiredFonts: ["Arial"] };
 export const pinterestProfile: RenderProfile = { id: "pinterest", width: 1000, height: 1500, devicePixelRatio: 1, engineVersion: "spike-dom-v1", requiredFonts: ["Arial"] };

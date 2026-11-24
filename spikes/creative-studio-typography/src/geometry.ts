@@ -1,4 +1,4 @@
-import type { FlowBox, Point, TextRegion, UnitBox } from "./contracts.js";
+import type { FlowBox, Point, TextRegion, UnitBox } from "./contracts";
 
 const EPSILON = 1e-9;
 

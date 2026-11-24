@@ -1,5 +1,5 @@
-import type { DerivedLayoutResult, LayoutLine, Locale, MeasurementAdapter, RenderProfile, TextRegion, TypographyIntent } from "./contracts.js";
-import { orderedFlowBoxes, validateTextRegion } from "./geometry.js";
+import type { DerivedLayoutResult, LayoutLine, Locale, MeasurementAdapter, RenderProfile, TextRegion, TypographyIntent } from "./contracts";
+import { orderedFlowBoxes, validateTextRegion } from "./geometry";
 
 const directionFor = (locale: Locale) => locale === "he" ? "rtl" as const : "ltr" as const;
 const fingerprint = (value: unknown) => `spike-${JSON.stringify(value).split("").reduce((hash, char) => ((hash * 31 + char.charCodeAt(0)) >>> 0), 2166136261).toString(16)}`;
