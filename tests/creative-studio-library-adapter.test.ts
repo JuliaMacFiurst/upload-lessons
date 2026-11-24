@@ -46,14 +46,13 @@ test('visible text bound to a missing translation cannot be published',()=>{
  project=applyCommand(project,{type:'AddElement',pageId:project.document.pages[0].id,element:{id:elementId,kind:'text',box:{x:0,y:0,width:.5,height:.2},rotation:0,visible:true,locked:false,z:0,fieldId,region:{id:elementId,geometry:{kind:'rect',outline:{x:0,y:0,width:1,height:1},flowBoxes:[{id:uid(),order:0,box:{x:0,y:0,width:1,height:1}}]}},typography:{fontFamily:'Arial',fontWeight:400,minFontPx:12,maxFontPx:24,lineHeight:1.2,letterSpacingPx:0,paddingPx:0,align:'start'}}});
  assert.throws(()=>assertPublishable(project,exportsFor(project)),/Missing EN text/);
 });
-test('server story restores the editable project only when marker is present',()=>{
+test('server story restores the editable project only from its private Library columns',()=>{
  const project=readyProject();const payload=buildLibraryPayload(project);
- const story={...payload,id:uid(),created_at:null,updated_at:'2026-11-24T10:00:00Z'} as BedtimeStoryRecord;
- const privateRow={document:project,project_id:project.id,owner_id:project.ownerId,updated_at:'2026-11-24T11:00:00Z'};
- const reopened=creativeProjectFromStory(story,privateRow);
+ const story={...payload,id:uid(),created_at:null,updated_at:'2026-11-24T11:00:00Z',creative_studio_document:project,creative_studio_owner_id:project.ownerId} as BedtimeStoryRecord;
+ const reopened=creativeProjectFromStory(story);
  assert.equal(reopened?.document.pages.length,3);assert.equal(reopened?.library?.storyId,story.id);
- assert.equal(reopened?.library?.serverUpdatedAt,privateRow.updated_at);
- assert.equal(creativeProjectFromStory({...story,title:{ru:'Старое',en:'Old',he:'ישן'}},privateRow)?.library?.title.en,'Craft guide');
- assert.equal(creativeProjectFromStory(story),null);
- assert.equal(creativeProjectFromStory(story,{...privateRow,owner_id:'other-admin'}),null);
+ assert.equal(reopened?.library?.serverUpdatedAt,story.updated_at);
+ assert.equal(creativeProjectFromStory({...story,title:{ru:'Старое',en:'Old',he:'ישן'}})?.library?.title.en,'Craft guide');
+ assert.equal(creativeProjectFromStory({...story,creative_studio_document:null}),null);
+ assert.equal(creativeProjectFromStory({...story,creative_studio_owner_id:'e7f8f9f0-1111-4222-8333-444444444444'}),null);
 });

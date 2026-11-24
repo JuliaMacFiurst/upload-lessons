@@ -2,7 +2,6 @@ import type {NextApiRequest,NextApiResponse} from 'next';
 import {getAdminSessionErrorStatus,getAdminSessionErrorMessage} from '../../../../../../lib/server/admin-session';
 import {requireCreativeStudioSession} from '../../../../../../lib/server/creative-studio-session';
 import {loadBedtimeStory,publishBedtimeStory} from '../../../../../../lib/server/bedtime-stories-admin';
-import {loadPrivateProject} from '../../../../../../lib/server/creative-studio-projects';
 import {assertPublishable,buildLibraryPayload,creativeProjectFromStory,type ExportedPage} from '../../../../../../lib/creative-studio/library-adapter';
 import {headPublicR2Object,parsePublicR2ObjectKey} from '../../../../../../lib/server/r2-storage';
 
@@ -14,10 +13,9 @@ export default async function handler(req:NextApiRequest,res:NextApiResponse){
   const storyId=typeof req.query.projectId==='string'?req.query.projectId:'';
   try{
     const story=await loadBedtimeStory(session.supabase,storyId);
-    const row=await loadPrivateProject(session.supabase,storyId,session.ownerId);
-    const project=row&&creativeProjectFromStory(story,row);
+    const project=creativeProjectFromStory(story);
     if(!project||project.ownerId!==session.ownerId)return res.status(404).json({error:'Project not found'});
-    if(req.body?.expectedUpdatedAt!==row!.updated_at)return res.status(409).json({error:'Project changed during export'});
+    if(req.body?.expectedUpdatedAt!==story.updated_at)return res.status(409).json({error:'Project changed during export'});
     const exports=req.body?.exports as ExportedPage[]|undefined;
     if(!Array.isArray(exports))return res.status(400).json({error:'Missing exports'});
     assertPublishable(project,exports);
@@ -30,15 +28,15 @@ export default async function handler(req:NextApiRequest,res:NextApiResponse){
       const metadata=await headPublicR2Object(key);
       if(!metadata||metadata.size<100||metadata.contentType!=='image/webp')return res.status(400).json({error:'Export is missing from R2'});
     }
-    const latest=await loadPrivateProject(session.supabase,storyId,session.ownerId);
-    if(!latest||latest.updated_at!==row!.updated_at)return res.status(409).json({error:'Project changed during export'});
+    const latest=await loadBedtimeStory(session.supabase,storyId);
+    if(latest.updated_at!==story.updated_at||!creativeProjectFromStory(latest))return res.status(409).json({error:'Project changed during export'});
     const payload=buildLibraryPayload(project,exports);
     const published=await publishBedtimeStory(session.supabase,storyId,{
       title:payload.title,description:payload.description,content_type:payload.content_type,media:payload.media,
       slides:payload.slides,replaceSlides:true,cover_image_url:payload.cover_image_url,
       exported_image_urls:payload.exported_image_urls,replaceExportedImageUrls:true,
     },new Date(),story.updated_at||undefined);
-    return res.status(200).json({storyId:published.id,slug:published.slug,status:published.status,project:creativeProjectFromStory(published,latest)});
+    return res.status(200).json({storyId:published.id,slug:published.slug,status:published.status,project:creativeProjectFromStory(published)});
   }catch(error){
     const message=error instanceof Error?error.message:'Publication failed';
     return res.status(/changed|Category changed/.test(message)?409:400).json({error:message});

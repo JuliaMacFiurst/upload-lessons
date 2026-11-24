@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {createProject,applyCommand} from '../lib/creative-studio/core';
-import {buildLibraryPayload,assertPublishable,type ExportedPage} from '../lib/creative-studio/library-adapter';
+import {buildLibraryPayload,assertPublishable,creativeProjectFromStory,type ExportedPage} from '../lib/creative-studio/library-adapter';
 import {createBedtimeStory,publishBedtimeStory,loadBedtimeStory} from '../lib/server/bedtime-stories-admin';
 
 const storyId='c585c654-79c1-45fb-a716-6be8f3ca9df8';
@@ -52,4 +52,15 @@ test('existing Library draft-to-exported path preserves old row until complete l
   const republished=await publishBedtimeStory(db.client,storyId,{title:revised.title,description:revised.description,content_type:revised.content_type,media:revised.media,slides:revised.slides,replaceSlides:true,cover_image_url:revised.cover_image_url,exported_image_urls:revised.exported_image_urls,replaceExportedImageUrls:true},new Date('2026-11-24T11:30:00Z'),published.updated_at||undefined);
   assert.equal(republished.exported_image_urls['he-03'],revisedExports[8].url);
   assert.equal(db.writes,3);
+});
+
+test('editable Creative Studio document reuses its Library row and is never part of publication payload',async()=>{
+ const db=fakeDatabase();let project=createProject('0c569920-3a64-4fc4-871a-184be00a1234');
+ project={...project,library:{...project.library!,title:{ru:'Макет',en:'Layout',he:'פריסה'},description:{ru:'Описание',en:'Description',he:'תיאור'}}};
+ const created=await createBedtimeStory(db.client,buildLibraryPayload(project));
+ const stored=await db.client.from('bedtime_stories').update({creative_studio_document:project,creative_studio_owner_id:project.ownerId}).eq('id',created.id).eq('updated_at',created.updated_at).select('id').maybeSingle();
+ assert.equal(stored.error,null);assert.ok(stored.data);
+ const reopened=creativeProjectFromStory(await loadBedtimeStory(db.client,created.id));
+ assert.equal(reopened?.id,project.id);assert.equal(reopened?.library?.storyId,created.id);
+ assert.equal((buildLibraryPayload(project).full_json as Record<string,unknown>).creative_studio,undefined);
 });

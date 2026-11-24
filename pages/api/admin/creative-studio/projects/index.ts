@@ -12,26 +12,22 @@ export default async function handler(req:NextApiRequest,res:NextApiResponse){
   try{session=await requireCreativeStudioSession(req,res)}catch(error){return res.status(getAdminSessionErrorStatus(error)).json({error:getAdminSessionErrorMessage(error)})}
   try{
     if(req.method==='GET'){
-      const {data,error}=await session.supabase.from('creative_studio_projects').select('story_id,project_id,document,updated_at').eq('owner_id',session.ownerId).order('updated_at',{ascending:false}).limit(50);
+      const {data,error}=await session.supabase.from('bedtime_stories').select('id,status,updated_at,creative_studio_document,creative_studio_owner_id').eq('creative_studio_owner_id',session.ownerId).order('updated_at',{ascending:false}).limit(50);
       if(error)throw error;
-      const ids=(data||[]).map(row=>row.story_id);
-      const statuses=ids.length?await session.supabase.from('bedtime_stories').select('id,status').in('id',ids):{data:[],error:null};
-      if(statuses.error)throw statuses.error;
-      const statusById=new Map((statuses.data||[]).map(row=>[row.id,row.status]));
-      return res.status(200).json({projects:(data||[]).flatMap(row=>{const raw=row.document as CreativeProject;return raw&&validateProject(raw).length===0?[{id:raw.id,storyId:row.story_id,title:raw.title,status:statusById.get(row.story_id)||'draft',updatedAt:row.updated_at}]:[]})});
+      return res.status(200).json({projects:(data||[]).flatMap(row=>{const raw=row.creative_studio_document as CreativeProject;return raw&&raw.ownerId===row.creative_studio_owner_id&&validateProject(raw).length===0?[{id:raw.id,storyId:row.id,title:raw.title,status:row.status||'draft',updatedAt:row.updated_at}]:[]})});
     }
     const project=req.body?.project as CreativeProject|undefined;
     if(!project||project.ownerId!==session.ownerId||project.library?.storyId||validateProject(project).length)return res.status(400).json({error:'Invalid project'});
-    const {data:prior,error:priorError}=await session.supabase.from('creative_studio_projects').select('story_id,project_id,owner_id,document,updated_at').eq('project_id',project.id).eq('owner_id',session.ownerId).maybeSingle();
+    const {data:prior,error:priorError}=await session.supabase.from('bedtime_stories').select('id').eq('creative_studio_owner_id',session.ownerId).contains('creative_studio_document',{id:project.id}).maybeSingle();
     if(priorError)throw priorError;
     if(prior){
-      const story=await loadBedtimeStory(session.supabase,prior.story_id);
-      return res.status(200).json({project:creativeProjectFromStory(story,prior)});
+      const story=await loadBedtimeStory(session.supabase,prior.id);
+      return res.status(200).json({project:creativeProjectFromStory(story)});
     }
     const story=await createBedtimeStory(session.supabase,buildLibraryPayload(project));
-    const {data:row,error}=await session.supabase.from('creative_studio_projects').insert({story_id:story.id,project_id:project.id,owner_id:session.ownerId,document:project}).select('story_id,project_id,owner_id,document,updated_at').single();
+    const {data:row,error}=await session.supabase.from('bedtime_stories').update({creative_studio_document:project,creative_studio_owner_id:session.ownerId}).eq('id',story.id).eq('status','draft').select('id').maybeSingle();
     if(error||!row){await session.supabase.from('bedtime_stories').delete().eq('id',story.id).eq('status','draft');throw error||Error('Project storage unavailable')}
-    const saved=creativeProjectFromStory(story,row);
+    const saved=creativeProjectFromStory(await loadBedtimeStory(session.supabase,story.id));
     if(!saved)throw Error('Project could not be restored');
     return res.status(201).json({project:saved});
   }catch(error){return res.status(400).json({error:error instanceof Error?error.message:'Project operation failed'})}

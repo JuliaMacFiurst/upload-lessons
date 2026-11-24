@@ -4,7 +4,6 @@ import type {NextApiRequest,NextApiResponse} from 'next';
 import {getAdminSessionErrorStatus,getAdminSessionErrorMessage} from '../../../../../../lib/server/admin-session';
 import {requireCreativeStudioSession} from '../../../../../../lib/server/creative-studio-session';
 import {loadBedtimeStory} from '../../../../../../lib/server/bedtime-stories-admin';
-import {loadPrivateProject} from '../../../../../../lib/server/creative-studio-projects';
 import {creativeProjectFromStory} from '../../../../../../lib/creative-studio/library-adapter';
 import {decodeBedtimeImage,validateBedtimeImage,bedtimeSlideMediaPath} from '../../../../../../lib/server/bedtime-media';
 import {hasR2Config,uploadPublicR2Object} from '../../../../../../lib/server/r2-storage';
@@ -19,8 +18,7 @@ export default async function handler(req:NextApiRequest,res:NextApiResponse){
   const storyId=typeof req.query.projectId==='string'?req.query.projectId:'';
   try{
     const story=await loadBedtimeStory(session.supabase,storyId);
-    const row=await loadPrivateProject(session.supabase,storyId,session.ownerId);
-    const project=row&&creativeProjectFromStory(story,row);
+    const project=creativeProjectFromStory(story);
     if(!project||project.ownerId!==session.ownerId)return res.status(404).json({error:'Project not found'});
     const {kind,assetId,pageNumber,locale,imageBase64}=req.body||{};
     if(kind!=='source'&&kind!=='export')return res.status(400).json({error:'Invalid media kind'});

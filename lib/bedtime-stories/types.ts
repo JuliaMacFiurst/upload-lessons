@@ -147,6 +147,10 @@ const bedtimeStoryRecordObjectSchema = bedtimeStoryPayloadObjectSchema.extend({
   id: z.string().uuid(),
   created_at: z.string().nullable().optional(),
   updated_at: z.string().nullable().optional(),
+  // These columns are intentionally omitted from the public column grants.
+  // They are read only by the authenticated admin API through service_role.
+  creative_studio_document: z.record(z.string(), z.unknown()).nullable().optional(),
+  creative_studio_owner_id: z.string().uuid().nullable().optional(),
 });
 
 export const bedtimeStoryRecordSchema = z.preprocess(

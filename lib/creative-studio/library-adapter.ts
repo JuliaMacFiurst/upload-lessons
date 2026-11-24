@@ -45,10 +45,10 @@ export function buildLibraryPayload(project:CreativeProject,exports:ExportedPage
     exported_image_urls,publish_date:null,is_published:false
   });
 }
-export function creativeProjectFromStory(story:BedtimeStoryRecord,privateRow?:{document:unknown;updated_at:string;owner_id:string;project_id:string}):CreativeProject|null{
-  const value=privateRow?.document;
+export function creativeProjectFromStory(story:BedtimeStoryRecord):CreativeProject|null{
+  const value=story.creative_studio_document;
   if(!value||typeof value!=='object'||Array.isArray(value))return null;
   const project=value as CreativeProject;
-  if(validateProject(project).length||project.ownerId!==privateRow?.owner_id||project.id!==privateRow?.project_id)return null;
-  return {...project,library:{slug:story.slug,category:story.category_slugs[0]||'stories',title:project.library?.title||story.title,description:project.library?.description||story.description,storyId:story.id,serverUpdatedAt:privateRow?.updated_at}};
+  if(validateProject(project).length||project.ownerId!==story.creative_studio_owner_id)return null;
+  return {...project,library:{slug:story.slug,category:story.category_slugs[0]||'stories',title:project.library?.title||story.title,description:project.library?.description||story.description,storyId:story.id,serverUpdatedAt:story.updated_at||undefined}};
 }
