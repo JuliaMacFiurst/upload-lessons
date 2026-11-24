@@ -27,7 +27,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const search = typeof req.query.q === "string" ? req.query.q : "";
       const page = typeof req.query.page === "string" ? Number(req.query.page) || 1 : 1;
       const limit = typeof req.query.limit === "string" ? Number(req.query.limit) || 10 : 10;
-      const data = await listBedtimeStories(supabase, { search, page, limit });
+      const view = req.query.view;
+      if (view !== undefined && view !== "all" && view !== "drafts" && view !== "published") return res.status(400).json({ error: "Invalid Library view." });
+      const data = await listBedtimeStories(supabase, { search, page, limit, view });
       return res.status(200).json(data);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Failed to load bedtime stories.";

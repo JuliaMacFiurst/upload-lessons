@@ -14,7 +14,8 @@ export const capabilities:Record<PublicationType,PublicationCapabilities> = {
   slideshow:{type:'slideshow',allowedElements:['image','sticker','text'],export:'png',maxPages:Number.MAX_SAFE_INTEGER},
   video:{type:'video',allowedElements:[],export:'none',maxPages:1}
 };
-export type CreativeProject = { schemaVersion: 1; id: string; ownerId: string; revision: number; title: string; format: PublicationType; sourceContent: SourceContent; document: CanvasDocument; assets: Record<string, { mime: string; name: string }>; updatedAt: string };
+export type LibraryMetadata = { storyId?: string; serverUpdatedAt?: string; slug: string; category: 'stories' | 'crafts' | 'science' | 'art'; title: Record<Locale,string>; description: Record<Locale,string> };
+export type CreativeProject = { schemaVersion: 1; id: string; ownerId: string; revision: number; title: string; format: PublicationType; sourceContent: SourceContent; document: CanvasDocument; assets: Record<string, { mime: string; name: string; url?: string; key?: string; width?: number; height?: number; sizeBytes?: number }>; library?: LibraryMetadata; updatedAt: string };
 export type Command =
   | { type: 'AddElement'; pageId: string; element: Element }
   | { type: 'AddAssetElement'; pageId: string; element: Element; asset: { id: string; mime: string; name: string } }
@@ -29,14 +30,18 @@ export type Command =
   | { type: 'UpdateTypography'; pageId: string; elementId: string; typography: TypographyIntent }
   | { type: 'UpdateFlowBox'; pageId: string; elementId: string; region: TextRegion }
   | { type: 'ChangeCanvasFormat'; width: number; height: number }
-  | { type: 'RenameProject'; title: string };
+  | { type: 'RenameProject'; title: string }
+  | { type: 'UpdateLibrary'; library: LibraryMetadata }
+  | { type: 'SetAssetRemote'; assetId: string; url: string; key: string; mime: string; width: number; height: number; sizeBytes: number };
 export const uid = () => crypto.randomUUID();
 const validBox = (b: Box) => [b.x,b.y,b.width,b.height].every(Number.isFinite) && b.x>=0 && b.y>=0 && b.width>0 && b.height>0 && b.x+b.width<=1.000001 && b.y+b.height<=1.000001;
-export function createProject(ownerId='local-test'): CreativeProject { return { schemaVersion:1,id:uid(),ownerId,revision:0,title:'Untitled',format:'image',sourceContent:{schemaVersion:1,fields:[]},document:{pages:[{id:uid(),width:900,height:1350,elements:[]}]},assets:{},updatedAt:new Date().toISOString() }; }
+export function createProject(ownerId='local-test'): CreativeProject { const id=uid();return { schemaVersion:1,id,ownerId,revision:0,title:'Untitled',format:'image',sourceContent:{schemaVersion:1,fields:[]},document:{pages:[{id:uid(),width:900,height:1350,elements:[]}]},assets:{},library:{slug:`creative-${id.slice(0,8)}`,category:'stories',title:{ru:'Untitled',en:'',he:''},description:{ru:'',en:'',he:''}},updatedAt:new Date().toISOString() }; }
+export function withLibraryDefaults(project:CreativeProject):CreativeProject{return project.library?project:{...project,library:{slug:`creative-${project.id.slice(0,8)}`,category:'stories',title:{ru:project.title||'Untitled',en:'',he:''},description:{ru:'',en:'',he:''}}}}
 export function validateProject(p: CreativeProject): string[] {
  const errors:string[]=[];
  if(!p||p.schemaVersion!==1||p.sourceContent?.schemaVersion!==1||typeof p.id!=='string'||!p.id||typeof p.ownerId!=='string'||!p.ownerId||!Number.isSafeInteger(p.revision)||p.revision<0||typeof p.title!=='string'||!Array.isArray(p.document?.pages)||!p.document.pages.length||!Array.isArray(p.sourceContent.fields)||!p.assets||typeof p.assets!=='object'||Array.isArray(p.assets)||!capabilities[p.format]) return ['Invalid project schema'];
  if(p.document.pages.length>capabilities[p.format].maxPages)errors.push('Unsupported page count');
+ if(p.library&&(typeof p.library.slug!=='string'||p.library.slug.length>80||!['stories','crafts','science','art'].includes(p.library.category)||!['ru','en','he'].every(locale=>typeof p.library?.title?.[locale as Locale]==='string'&&typeof p.library?.description?.[locale as Locale]==='string')))errors.push('Invalid Library metadata');
  const ids=new Set<string>(),fields=new Set<string>();
  for(const field of p.sourceContent.fields){if(!field||typeof field.id!=='string'||!field.id||fields.has(field.id)||!['ru','en','he'].every(locale=>typeof field.values?.[locale as Locale]==='string'))errors.push('Invalid source field');else fields.add(field.id)}
  for(const page of p.document.pages){
@@ -75,6 +80,8 @@ export function applyCommand(project:CreativeProject,command:Command):CreativePr
  case 'UpdateFlowBox':if(!el)throw Error('Element missing');el.region=command.region;break;
  case 'ChangeCanvasFormat':if(command.width<1||command.height<1)throw Error('Canvas size');p.document.pages.forEach(x=>{x.width=command.width;x.height=command.height});break;
  case 'RenameProject':p.title=command.title.slice(0,120);break;
+ case 'UpdateLibrary':p.library=command.library;break;
+ case 'SetAssetRemote':if(!p.assets[command.assetId])throw Error('Asset missing');p.assets[command.assetId]={...p.assets[command.assetId],url:command.url,key:command.key,mime:command.mime,width:command.width,height:command.height,sizeBytes:command.sizeBytes};break;
  }
  const errors=validateProject(p);if(errors.length)throw Error(errors.join(', '));p.revision++;p.updatedAt=new Date().toISOString();return p;
 }

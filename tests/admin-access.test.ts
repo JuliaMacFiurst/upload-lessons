@@ -101,8 +101,14 @@ test("all admin API handlers use the guard or re-export a guarded handler", asyn
     const source = await readFile(new URL(entry, apiDirectory), "utf8");
     if (/export \{ default \} from /.test(source)) {
       assert.match(source, /from "\.\.\/translation\/(run|cancel|analyze)"/);
+    } else if (entry.startsWith('creative-studio/projects/')) {
+      assert.match(source, /requireCreativeStudioSession\(req,res\)/, entry);
     } else {
       assert.match(source, /requireAdminSession\(req, res\)/, entry);
     }
   }
+  const creativeGuard = await readFile(new URL('../lib/server/creative-studio-session.ts', import.meta.url), 'utf8');
+  assert.match(creativeGuard, /createPagesServerClient/);
+  assert.match(creativeGuard, /assertAdminUser\(user,error\)/);
+  assert.match(creativeGuard, /getServiceSupabaseClient/);
 });

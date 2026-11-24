@@ -258,6 +258,7 @@ export default function BedtimeStoriesAdminPage() {
 
   const [sessionChecked, setSessionChecked] = useState(false);
   const [search, setSearch] = useState("");
+  const [libraryView, setLibraryView] = useState<"all" | "drafts" | "published">("all");
   const [page, setPage] = useState(1);
   const [stories, setStories] = useState<BedtimeStoryListItem[]>([]);
   const [total, setTotal] = useState(0);
@@ -302,11 +303,12 @@ export default function BedtimeStoriesAdminPage() {
     const params = new URLSearchParams();
     params.set("page", String(page));
     params.set("limit", "10");
+    params.set("view", libraryView);
     if (search.trim()) {
       params.set("q", search.trim());
     }
     return `/api/admin/bedtime-stories?${params.toString()}`;
-  }, [page, search]);
+  }, [page, search, libraryView]);
 
   const loadStories = useCallback(async () => {
     setLoading(true);
@@ -802,10 +804,13 @@ export default function BedtimeStoriesAdminPage() {
 
       <header className="books-admin-header">
         <div>
-          <h1 className="books-admin-title">LapLapLa Library Workshop</h1>
+          <h1 className="books-admin-title">Library</h1>
           <p className="books-admin-subtitle">
             Author and publish slideshows and short videos for the public LapLapLa Library.
           </p>
+          <Link href="/admin/creative-studio" className="books-button books-button--secondary">
+            Создать материал в Creative Studio
+          </Link>
         </div>
       </header>
 
@@ -1670,10 +1675,17 @@ export default function BedtimeStoriesAdminPage() {
       <section className="books-panel">
         <div className="books-section-head">
           <div>
-            <h2 className="books-panel__title">Saved Stories Library</h2>
+            <h2 className="books-panel__title">Все материалы</h2>
             <p className="books-section-help">
-              All bedtime stories stored in Supabase. Click &quot;Edit&quot; to load a story back into the authoring workspace.
+              Материалы Library. Старые записи открываются в совместимом редакторе.
             </p>
+            <div className="books-actions" role="group" aria-label="Разделы Library">
+              {([['all', 'Все материалы'], ['drafts', 'Черновики'], ['published', 'Опубликованные']] as const).map(([view, label]) => (
+                <button key={view} type="button" className="books-button books-button--ghost" aria-pressed={libraryView === view} onClick={() => { setPage(1); setLibraryView(view); }}>
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
           <label className="books-field cat-questions-search" style={{ margin: 0 }}>
             <span className="books-field__label">Search</span>

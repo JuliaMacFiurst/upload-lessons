@@ -11,7 +11,7 @@ export function AdminTabs() {
     { href: "/admin/artworks", label: "Художники" },
     { href: "/admin/recipes", label: "Рецепты" },
     { href: "/admin/media", label: "Медиа" },
-    { href: "/admin/bedtime-stories", label: "Bedtime Stories" },
+    { href: "/admin/bedtime-stories", label: "Library" },
     { href: "/admin/creative-studio", label: "Creative Studio" },
     { href: "/admin/parrot-music-styles", label: "Музыка" },
     { href: "/admin/upload-video", label: "Видео" },

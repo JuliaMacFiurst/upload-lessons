@@ -359,7 +359,7 @@ function dbPayload(payload: BedtimeStoryPayload) {
 
 export async function listBedtimeStories(
   supabase: SupabaseClient,
-  args: { search: string; page: number; limit: number },
+  args: { search: string; page: number; limit: number; view?: "all" | "drafts" | "published" },
 ): Promise<{ stories: BedtimeStoryListItem[]; total: number; page: number; limit: number }> {
   const page = Math.max(1, args.page);
   const limit = Math.min(50, Math.max(1, args.limit));
@@ -376,6 +376,8 @@ export async function listBedtimeStories(
   if (search) {
     query = query.or(`slug.ilike.%${search}%,title->>en.ilike.%${search}%,title->>ru.ilike.%${search}%,title->>he.ilike.%${search}%,description->>en.ilike.%${search}%,description->>ru.ilike.%${search}%,description->>he.ilike.%${search}%`);
   }
+  if (args.view === "drafts") query = query.eq("status", "draft");
+  if (args.view === "published") query = query.in("status", ["exported", "published"]);
 
   const { data, error, count } = await query;
   if (error) {
@@ -423,7 +425,12 @@ export async function createBedtimeStory(supabase: SupabaseClient, payload: Bedt
     throw new Error(error?.message ?? "Failed to create bedtime story.");
   }
 
-  await syncCategorySlugs(supabase, data.id, parsed.category_slugs);
+  try {
+    await syncCategorySlugs(supabase, data.id, parsed.category_slugs);
+  } catch (error) {
+    await supabase.from("bedtime_stories").delete().eq("id", data.id);
+    throw error;
+  }
 
   return loadBedtimeStory(supabase, data.id);
 }
@@ -677,8 +684,10 @@ export async function publishBedtimeStory(
   storyId: string,
   payload: BedtimeStoryPatch,
   now = new Date(),
+  expectedUpdatedAt?: string,
 ): Promise<BedtimeStoryRecord> {
   const existing = await loadBedtimeStory(supabase, storyId);
+  if (expectedUpdatedAt && existing.updated_at !== expectedUpdatedAt) throw new LibraryValidationError("Library item changed in another session.");
   const prepared = mergeBedtimeStoryPatch(existing, payload);
   const merged = mergeBedtimeStoryPatch(existing, {
     ...payload,
@@ -690,13 +699,14 @@ export async function publishBedtimeStory(
   validateLibraryItem(parsed);
   await ensureUniqueSlug(supabase, parsed.slug, storyId);
 
-  const { error } = await supabase
-    .from("bedtime_stories")
-    .update(dbPayload(parsed))
-    .eq("id", storyId);
+  let query = supabase.from("bedtime_stories").update(dbPayload(parsed)).eq("id", storyId);
+  if (expectedUpdatedAt) query = query.eq("updated_at", expectedUpdatedAt);
+  const { data, error } = await query.select("id").maybeSingle();
   if (error) throw new Error(`Failed to publish Library item: ${error.message}`);
+  if (!data) throw new LibraryValidationError("Library item changed in another session.");
 
-  await syncCategorySlugs(supabase, storyId, parsed.category_slugs);
+  const categoriesUnchanged = [...existing.category_slugs].sort().join(",") === [...parsed.category_slugs].sort().join(",");
+  if (!categoriesUnchanged) await syncCategorySlugs(supabase, storyId, parsed.category_slugs);
   return loadBedtimeStory(supabase, storyId);
 }
 
