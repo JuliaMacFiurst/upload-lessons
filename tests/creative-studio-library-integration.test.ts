@@ -63,4 +63,8 @@ test('editable Creative Studio document reuses its Library row and is never part
  const reopened=creativeProjectFromStory(await loadBedtimeStory(db.client,created.id));
  assert.equal(reopened?.id,project.id);assert.equal(reopened?.library?.storyId,created.id);
  assert.equal((buildLibraryPayload(project).full_json as Record<string,unknown>).creative_studio,undefined);
+ const exports:ExportedPage[]=project.document.pages.flatMap((page,index)=>['ru','en','he'].map(locale=>({pageId:page.id,locale:locale as ExportedPage['locale'],key:`bedtime_story/${created.slug}/${locale}/slide-0${index+1}-uuid.webp`,url:`https://media.example/${locale}-${index+1}.webp`})));
+ const payload=buildLibraryPayload(project,exports);
+ const published=await publishBedtimeStory(db.client,created.id,{title:payload.title,description:payload.description,content_type:payload.content_type,media:payload.media,slides:payload.slides,replaceSlides:true,cover_image_url:payload.cover_image_url,exported_image_urls:payload.exported_image_urls,replaceExportedImageUrls:true},new Date(),reopened?.library?.serverUpdatedAt);
+ assert.equal(creativeProjectFromStory(published)?.id,project.id);
 });
