@@ -35,15 +35,25 @@ function preferredEnd(text: string, start: number, candidate: number) {
   return candidate;
 }
 
-function allocate(text: string, locale: Locale, region: TextRegion, intent: TypographyIntent, profile: RenderProfile, measure: MeasurementAdapter, fontPx: number): { lines: LayoutLine[]; offset: number } {
-  const lines: LayoutLine[] = []; let offset = 0; const direction = directionFor(locale);
+function allocate(text: string, locale: Locale, region: TextRegion, intent: TypographyIntent, profile: RenderProfile, measure: MeasurementAdapter, fontPx: number, reserveRatio: number): { lines: LayoutLine[]; offset: number } {
+  const lines: LayoutLine[] = []; let offset = 0; const direction = intent.direction && intent.direction !== 'auto' ? intent.direction : directionFor(locale);
   for (const flow of orderedFlowBoxes(region.geometry.flowBoxes)) {
     const width = flow.box.width * profile.width - intent.paddingPx * 2;
     const height = flow.box.height * profile.height - intent.paddingPx * 2;
-    const maxLines = Math.max(0, Math.floor(height / (fontPx * intent.lineHeight)));
+    const maxLines = Math.max(0, Math.floor(height / (fontPx * intent.lineHeight * (1 + reserveRatio)) + (reserveRatio ? 1e-10 : 0)));
     for (let lineIndex = 0; lineIndex < maxLines && offset < text.length; lineIndex += 1) {
-      const candidate = bestEnd(text, offset, width, fontPx, intent, direction, measure, locale);
-      if (candidate === offset) return { lines, offset };
+      const newline = text.indexOf('\n', offset);
+      const paragraphEnd = newline < 0 ? text.length : newline;
+      const candidate = bestEnd(text.slice(0, paragraphEnd), offset, width, fontPx, intent, direction, measure, locale);
+      if (candidate === paragraphEnd && newline >= 0) {
+        lines.push({ text: text.slice(offset, paragraphEnd + 1), startOffset: offset, endOffset: paragraphEnd + 1, flowBoxId: flow.id, lineIndex });
+        offset = paragraphEnd + 1;
+        continue;
+      }
+      if (candidate === offset) {
+        if (reserveRatio) break;
+        return { lines, offset };
+      }
       const end = preferredEnd(text, offset, candidate);
       lines.push({ text: text.slice(offset, end), startOffset: offset, endOffset: end, flowBoxId: flow.id, lineIndex });
       offset = end;
@@ -52,19 +62,23 @@ function allocate(text: string, locale: Locale, region: TextRegion, intent: Typo
   return { lines, offset };
 }
 
-export function resolveTextLayout(text: string, locale: Locale, region: TextRegion, intent: TypographyIntent, profile: RenderProfile, measure: MeasurementAdapter): DerivedLayoutResult {
+export function resolveTextLayout(text: string, locale: Locale, region: TextRegion, intent: TypographyIntent, profile: RenderProfile, measure: MeasurementAdapter, reserveRatio = 0): DerivedLayoutResult {
+  if (!Number.isFinite(reserveRatio) || reserveRatio < 0) return invalid(locale, profile, ["Invalid vertical reserve."]);
   const geometry = validateTextRegion(region);
   if (!geometry.valid) return invalid(locale, profile, geometry.errors);
   if (!text.length) return invalid(locale, profile, ["Text must not be empty."]);
-  if (intent.minFontPx <= 0 || intent.maxFontPx < intent.minFontPx || intent.lineHeight <= 0 || intent.paddingPx < 0) return invalid(locale, profile, ["Typography intent is invalid."]);
-  const direction = directionFor(locale);
+  if (![intent.minFontPx,intent.maxFontPx,intent.lineHeight,intent.paddingPx,intent.letterSpacingPx,intent.fontWeight,profile.width,profile.height].every(Number.isFinite) || intent.minFontPx <= 0 || intent.maxFontPx < intent.minFontPx || intent.lineHeight <= 0 || intent.paddingPx < 0 || profile.width<=0 || profile.height<=0 || (intent.mode==='manual'&&intent.fontPx!==undefined&&(!Number.isFinite(intent.fontPx)||intent.fontPx<=0))) return invalid(locale, profile, ["Typography intent is invalid."]);
+  const direction = intent.direction && intent.direction !== 'auto' ? intent.direction : directionFor(locale);
+  const minimum = intent.mode === 'manual' ? intent.fontPx ?? intent.maxFontPx : intent.minFontPx;
+  const maximum = intent.mode === 'manual' ? minimum : intent.maxFontPx;
   const profileWarnings = profile.requiredFonts.filter((font) => !font.trim()).length ? ["Render profile contains an invalid required font."] : [];
-  for (let size = Math.floor(intent.maxFontPx); size >= Math.ceil(intent.minFontPx); size -= 1) {
-    const result = allocate(text, locale, region, intent, profile, measure, size);
+  for (let size = intent.mode==='manual'?maximum:Math.floor(maximum); size >= (intent.mode==='manual'?minimum:Math.ceil(minimum)); size -= 1) {
+    const result = allocate(text, locale, region, intent, profile, measure, size, reserveRatio);
     if (result.offset === text.length) return { status: "fits", effectiveFontPx: size, lines: result.lines, remainingText: "", warnings: profileWarnings, metadata: { locale, direction, profileId: profile.id, profileSize: { width: profile.width, height: profile.height }, engineVersion: profile.engineVersion, inputFingerprint: fingerprint({ text, locale, region, intent, profile }) } };
   }
-  const atMinimum = allocate(text, locale, region, intent, profile, measure, Math.ceil(intent.minFontPx));
-  return { status: "overflow", effectiveFontPx: Math.ceil(intent.minFontPx), lines: atMinimum.lines, remainingText: text.slice(atMinimum.offset), warnings: [...profileWarnings, "Text does not fit at the configured minimum font size."], metadata: { locale, direction, profileId: profile.id, profileSize: { width: profile.width, height: profile.height }, engineVersion: profile.engineVersion, inputFingerprint: fingerprint({ text, locale, region, intent, profile }) } };
+  const atMinimum = allocate(text, locale, region, intent, profile, measure, minimum, reserveRatio);
+  if(atMinimum.offset===text.length)return {status:'fits',effectiveFontPx:minimum,lines:atMinimum.lines,remainingText:'',warnings:profileWarnings,metadata:{locale,direction,profileId:profile.id,profileSize:{width:profile.width,height:profile.height},engineVersion:profile.engineVersion,inputFingerprint:fingerprint({text,locale,region,intent,profile})}};
+  return { status: "overflow", effectiveFontPx: minimum, lines: atMinimum.lines, remainingText: text.slice(atMinimum.offset), warnings: [...profileWarnings, "Text does not fit at the configured minimum font size."], metadata: { locale, direction, profileId: profile.id, profileSize: { width: profile.width, height: profile.height }, engineVersion: profile.engineVersion, inputFingerprint: fingerprint({ text, locale, region, intent, profile }) } };
 }
 
 export const reconstructText = (result: DerivedLayoutResult) => result.lines.map((line) => line.text).join("") + result.remainingText;

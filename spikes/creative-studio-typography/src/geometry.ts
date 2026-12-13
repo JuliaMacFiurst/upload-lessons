@@ -88,8 +88,8 @@ function intersectionParameters(a: Point, b: Point, c: Point, d: Point) {
  * rectangle/polygon boundary contacts catches a concave cut-out that lies across
  * a rectangle edge even when all four rectangle corners are inside the lasso.
  */
-export function boxInPolygon(box: UnitBox, polygon: Point[]) {
-  if (!isValidBox(box) || !isSimplePolygon(polygon)) return false;
+export function boxInPolygon(box: UnitBox, polygon: Point[], validated = false) {
+  if (!isValidBox(box) || (!validated && !isSimplePolygon(polygon))) return false;
   const corners = [{ x: box.x, y: box.y }, { x: box.x + box.width, y: box.y }, { x: box.x + box.width, y: box.y + box.height }, { x: box.x, y: box.y + box.height }];
   if (!corners.every((corner) => pointInPolygon(corner, polygon))) return false;
   for (let edgeIndex = 0; edgeIndex < corners.length; edgeIndex += 1) {

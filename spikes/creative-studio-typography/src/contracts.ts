@@ -13,6 +13,11 @@ export type TextRegion = {
 };
 
 export type TypographyIntent = {
+  mode?: "auto" | "manual";
+  fontPx?: number;
+  color?: string;
+  italic?: boolean;
+  direction?: "auto" | "ltr" | "rtl";
   fontFamily: string;
   fontWeight: number;
   minFontPx: number;
