@@ -1,0 +1,231 @@
+{
+  "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+  "rls": true,
+  "columns": [
+    {
+      "name": "id",
+      "type": "uuid",
+      "default": "gen_random_uuid()",
+      "notnull": true
+    },
+    {
+      "name": "slug",
+      "type": "text",
+      "default": null,
+      "notnull": true
+    },
+    {
+      "name": "status",
+      "type": "bedtime_story_status",
+      "default": "'draft'::bedtime_story_status",
+      "notnull": true
+    },
+    {
+      "name": "title",
+      "type": "jsonb",
+      "default": "'{}'::jsonb",
+      "notnull": true
+    },
+    {
+      "name": "emotional_theme",
+      "type": "jsonb",
+      "default": "'{}'::jsonb",
+      "notnull": true
+    },
+    {
+      "name": "full_json",
+      "type": "jsonb",
+      "default": "'{}'::jsonb",
+      "notnull": true
+    },
+    {
+      "name": "slides",
+      "type": "jsonb",
+      "default": "'[]'::jsonb",
+      "notnull": true
+    },
+    {
+      "name": "images",
+      "type": "jsonb",
+      "default": "'{}'::jsonb",
+      "notnull": true
+    },
+    {
+      "name": "cover_image_url",
+      "type": "text",
+      "default": null,
+      "notnull": false
+    },
+    {
+      "name": "instagram_caption",
+      "type": "jsonb",
+      "default": "'{}'::jsonb",
+      "notnull": true
+    },
+    {
+      "name": "instagram_hashtags",
+      "type": "text[]",
+      "default": "'{}'::text[]",
+      "notnull": true
+    },
+    {
+      "name": "collection_tags",
+      "type": "text[]",
+      "default": "'{}'::text[]",
+      "notnull": true
+    },
+    {
+      "name": "visual_tags",
+      "type": "text[]",
+      "default": "'{}'::text[]",
+      "notnull": true
+    },
+    {
+      "name": "stamp_assets",
+      "type": "jsonb",
+      "default": "'[]'::jsonb",
+      "notnull": true
+    },
+    {
+      "name": "marker_assets",
+      "type": "jsonb",
+      "default": "'[]'::jsonb",
+      "notnull": true
+    },
+    {
+      "name": "exported_image_urls",
+      "type": "jsonb",
+      "default": "'{}'::jsonb",
+      "notnull": true
+    },
+    {
+      "name": "publish_date",
+      "type": "timestamp with time zone",
+      "default": null,
+      "notnull": false
+    },
+    {
+      "name": "is_published",
+      "type": "boolean",
+      "default": "false",
+      "notnull": true
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "default": "now()",
+      "notnull": true
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "default": "now()",
+      "notnull": true
+    },
+    {
+      "name": "content_type",
+      "type": "text",
+      "default": "'slideshow'::text",
+      "notnull": true
+    },
+    {
+      "name": "description",
+      "type": "jsonb",
+      "default": "'{}'::jsonb",
+      "notnull": true
+    },
+    {
+      "name": "media",
+      "type": "jsonb",
+      "default": "'{}'::jsonb",
+      "notnull": true
+    }
+  ],
+  "indexes": [
+    "CREATE UNIQUE INDEX bedtime_stories_pkey ON public.bedtime_stories USING btree (id)",
+    "CREATE UNIQUE INDEX bedtime_stories_slug_key ON public.bedtime_stories USING btree (slug)",
+    "CREATE INDEX bedtime_stories_publish_date_idx ON public.bedtime_stories USING btree (is_published, publish_date DESC)",
+    "CREATE INDEX bedtime_stories_slug_idx ON public.bedtime_stories USING btree (slug)",
+    "CREATE INDEX bedtime_stories_status_idx ON public.bedtime_stories USING btree (status, created_at DESC)"
+  ],
+  "project": "wazoncnmsxbjzvbjenpw",
+  "policies": [
+    {
+      "cmd": "SELECT",
+      "qual": "((is_published = true) AND (publish_date IS NOT NULL) AND (publish_date <= now()))",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "tablename": "bedtime_stories",
+      "permissive": "PERMISSIVE",
+      "policyname": "Public can read published bedtime stories",
+      "schemaname": "public",
+      "with_check": null
+    }
+  ],
+  "row_count": 15,
+  "constraints": [
+    {
+      "name": "bedtime_stories_content_type_check",
+      "definition": "CHECK ((content_type = ANY (ARRAY['slideshow'::text, 'video'::text, 'image'::text])))"
+    },
+    {
+      "name": "bedtime_stories_description_object_check",
+      "definition": "CHECK ((jsonb_typeof(description) = 'object'::text))"
+    },
+    {
+      "name": "bedtime_stories_emotional_theme_check",
+      "definition": "CHECK ((jsonb_typeof(emotional_theme) = 'object'::text))"
+    },
+    {
+      "name": "bedtime_stories_exported_image_urls_check",
+      "definition": "CHECK ((jsonb_typeof(exported_image_urls) = 'object'::text))"
+    },
+    {
+      "name": "bedtime_stories_full_json_check",
+      "definition": "CHECK ((jsonb_typeof(full_json) = 'object'::text))"
+    },
+    {
+      "name": "bedtime_stories_images_check",
+      "definition": "CHECK ((jsonb_typeof(images) = 'object'::text))"
+    },
+    {
+      "name": "bedtime_stories_instagram_caption_check",
+      "definition": "CHECK ((jsonb_typeof(instagram_caption) = 'object'::text))"
+    },
+    {
+      "name": "bedtime_stories_marker_assets_check",
+      "definition": "CHECK ((jsonb_typeof(marker_assets) = 'array'::text))"
+    },
+    {
+      "name": "bedtime_stories_media_object_check",
+      "definition": "CHECK ((jsonb_typeof(media) = 'object'::text))"
+    },
+    {
+      "name": "bedtime_stories_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "bedtime_stories_slides_check",
+      "definition": "CHECK ((jsonb_typeof(slides) = 'array'::text))"
+    },
+    {
+      "name": "bedtime_stories_slides_count_check",
+      "definition": "CHECK ((((content_type = 'slideshow'::text) AND ((jsonb_array_length(slides) >= 1) AND (jsonb_array_length(slides) <= 10))) OR ((content_type = ANY (ARRAY['video'::text, 'image'::text])) AND ((jsonb_array_length(slides) >= 0) AND (jsonb_array_length(slides) <= 10)))))"
+    },
+    {
+      "name": "bedtime_stories_slug_key",
+      "definition": "UNIQUE (slug)"
+    },
+    {
+      "name": "bedtime_stories_stamp_assets_check",
+      "definition": "CHECK ((jsonb_typeof(stamp_assets) = 'array'::text))"
+    },
+    {
+      "name": "bedtime_stories_title_check",
+      "definition": "CHECK ((jsonb_typeof(title) = 'object'::text))"
+    }
+  ],
+  "migration_present": false
+}
