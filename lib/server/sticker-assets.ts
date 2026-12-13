@@ -61,6 +61,23 @@ export function isStickerSourcePath(path: string | null | undefined) {
   return /(^|\/)source\.webp$/i.test(path ?? "");
 }
 
+/** Existing catalogue search: filter before limiting so older tagged assets remain discoverable. */
+export async function searchStickerAssets(supabase:SupabaseClient,search:string,limit=80) {
+  const base=()=>supabase.from('sticker_assets').select('*').order('updated_at',{ascending:false}).limit(limit);
+  const safe=search.replace(/[^\p{L}\p{N}\p{M}\s._/-]/gu,' ').trim().slice(0,160);
+  if(search&&!safe)return [];
+  const responses=await Promise.all(search?[
+    base().or(`title.ilike.%${safe}%,storage_path.ilike.%${safe}%,set_key.ilike.%${safe}%`),
+    base().overlaps('tags',normalizeStickerTags([safe,...safe.split(/\s+/u)])),
+  ]:[base()]);
+  const rows=new Map<string,Record<string,unknown>>();
+  for(const response of responses){
+    if(response.error)throw Error(`Failed to load sticker assets: ${response.error.message}`);
+    for(const row of response.data??[]){if(typeof row.storage_path!=='string'||isStickerSourcePath(row.storage_path))continue;rows.set(row.storage_path,row)}
+  }
+  return [...rows.values()].sort((a,b)=>String(b.updated_at??'').localeCompare(String(a.updated_at??''))).slice(0,limit);
+}
+
 function isManagedStickerPath(path: string | null | undefined) {
   if (!path) {
     return false;

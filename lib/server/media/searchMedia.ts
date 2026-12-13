@@ -72,7 +72,7 @@ async function searchPexels(query: string, kind: MediaKind, page: number): Promi
   });
 }
 
-async function searchGiphy(query: string, kind: MediaKind, page: number): Promise<MediaSearchItem[]> {
+async function searchGiphy(query: string, kind: MediaKind, page: number, stickers=false): Promise<MediaSearchItem[]> {
   const key = process.env.GIPHY_API_KEY;
   if (!key) throw new Error("Giphy is not configured");
   const params = new URLSearchParams({
@@ -83,7 +83,7 @@ async function searchGiphy(query: string, kind: MediaKind, page: number): Promis
     rating: "g",
     lang: "en",
   });
-  const response = await fetchWithTimeout(`https://api.giphy.com/v1/gifs/search?${params}`);
+  const response = await fetchWithTimeout(`https://api.giphy.com/v1/${stickers?'stickers':'gifs'}/search?${params}`);
   if (!response.ok) throw new Error(`Giphy request failed: ${response.status}`);
   const payload = await response.json() as { data?: Array<Record<string, unknown>> };
   return (payload.data ?? []).flatMap((row): MediaSearchItem[] => {
@@ -154,11 +154,12 @@ export async function searchMedia(input: {
   source: MediaProvider;
   kind: MediaKind;
   page: number;
+  stickers?: boolean;
 }): Promise<MediaSearchResponse> {
   if (input.source === "wikimedia" && input.kind === "video") {
     return { items: [], nextCursor: null, hasMore: false };
   }
-  const items = (await SEARCHERS[input.source](input.query, input.kind, input.page)).slice(0, 15);
+  const items = (await (input.source==='giphy'?searchGiphy(input.query,input.kind,input.page,input.stickers):SEARCHERS[input.source](input.query, input.kind, input.page))).slice(0, 15);
   const hasMore = items.length > 0;
   return {
     items,

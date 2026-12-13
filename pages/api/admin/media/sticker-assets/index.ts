@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { requireAdminSession } from "../../../../../lib/server/admin-session";
-import { isStickerSourcePath } from "../../../../../lib/server/sticker-assets";
+import { searchStickerAssets } from "../../../../../lib/server/sticker-assets";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   let supabase;
@@ -19,24 +19,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   try {
     const search = typeof req.query.q === "string" ? req.query.q.trim() : "";
     const limit = typeof req.query.limit === "string" ? Math.min(200, Math.max(1, Number(req.query.limit) || 80)) : 80;
-    let query = supabase
-      .from("sticker_assets")
-      .select("*")
-      .order("updated_at", { ascending: false })
-      .limit(limit);
-
-    if (search) {
-      query = query.or(`title.ilike.%${search}%,storage_path.ilike.%${search}%,set_key.ilike.%${search}%`);
-    }
-
-    const { data, error } = await query;
-    if (error) {
-      throw new Error(`Failed to load sticker assets: ${error.message}`);
-    }
-
-    return res.status(200).json({
-      stickers: ((data ?? []) as Array<{ storage_path?: string | null }>).filter((item) => !isStickerSourcePath(item.storage_path)),
-    });
+    if(search.length>160)return res.status(400).json({error:'Search is limited to 160 characters'});
+    return res.status(200).json({stickers:await searchStickerAssets(supabase,search,limit)});
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to load sticker assets.";
     return res.status(500).json({ error: message });
