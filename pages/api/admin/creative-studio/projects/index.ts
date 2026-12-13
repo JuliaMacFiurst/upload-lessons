@@ -10,6 +10,7 @@ export default async function handler(req:NextApiRequest,res:NextApiResponse){
   if(req.method!=='GET'&&req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
   let session:Awaited<ReturnType<typeof requireCreativeStudioSession>>;
   try{session=await requireCreativeStudioSession(req,res)}catch(error){return res.status(getAdminSessionErrorStatus(error)).json({error:getAdminSessionErrorMessage(error)})}
+  if(req.method==='POST')return res.status(410).json({error:'Creative Studio projects are local. Use minimal Library publication.'});
   try{
     if(req.method==='GET'){
       const {data,error}=await session.supabase.from('bedtime_stories').select('id,status,updated_at,creative_studio_document,creative_studio_owner_id').eq('creative_studio_owner_id',session.ownerId).order('updated_at',{ascending:false}).limit(50);
@@ -30,5 +31,9 @@ export default async function handler(req:NextApiRequest,res:NextApiResponse){
     const saved=creativeProjectFromStory(await loadBedtimeStory(session.supabase,story.id));
     if(!saved)throw Error('Project could not be restored');
     return res.status(201).json({project:saved});
-  }catch(error){return res.status(400).json({error:error instanceof Error?error.message:'Project operation failed'})}
+  }catch(error){
+    const code=error&&typeof error==='object'&&'code' in error&&typeof error.code==='string'?error.code:'unknown';
+    console.error('Creative Studio project operation failed', {code});
+    return res.status(500).json({error:'Project operation failed'});
+  }
 }

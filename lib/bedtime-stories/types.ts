@@ -165,6 +165,10 @@ export type BedtimeStoryPayload = z.infer<typeof bedtimeStoryPayloadSchema>;
 export type BedtimeStoryRecord = z.infer<typeof bedtimeStoryRecordSchema>;
 
 export type BedtimeStoryListItem = {
+  cover_image_url?: string|null;
+  media?: {url?:string};
+  exported_image_urls?: Record<string,string>;
+  creative_studio_owner_id?:string|null;
   id: string;
   slug: string;
   status: BedtimeStoryStatus;

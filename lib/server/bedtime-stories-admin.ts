@@ -1,3 +1,4 @@
+import {isPublicPage} from '../creative-studio/publication-contract';
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import {
@@ -210,6 +211,7 @@ async function syncCategorySlugs(supabase: SupabaseClient, storyId: string, slug
 }
 
 function sanitizeSlides(slides: BedtimeStorySlide[]): BedtimeStorySlide[] {
+  if(slides.length&&slides.every(slide=>slide.layers.length===1&&isPublicPage(slide.layers[0])))return slides.map(slide=>({...slide,illustration_prompt:'',stamp_prompt:'',marker_prompt:''}));
   return slides.map((slide, index) => ({
     ...slide,
     illustration_prompt: withBedtimeStoryIllustrationTechnicalSuffix(slide.illustration_prompt),
@@ -341,7 +343,7 @@ function dbPayload(payload: BedtimeStoryPayload) {
     content_type: payload.content_type,
     media: payload.media,
     emotional_theme: payload.emotional_theme,
-    full_json: { ...payload.full_json, slides },
+    full_json: slides.length&&slides.every(slide=>slide.layers.length===1&&isPublicPage(slide.layers[0]))?{}:{ ...payload.full_json, slides },
     slides,
     images: payload.images,
     cover_image_url: payload.cover_image_url,
@@ -369,7 +371,7 @@ export async function listBedtimeStories(
 
   let query = supabase
     .from("bedtime_stories")
-    .select("id,slug,status,title,description,content_type,publish_date,is_published,slides,created_at,updated_at", { count: "exact" })
+    .select("id,slug,status,title,description,content_type,publish_date,is_published,slides,created_at,updated_at,cover_image_url,media,exported_image_urls,creative_studio_owner_id", { count: "exact" })
     .order("created_at", { ascending: false })
     .range(from, to);
 
@@ -657,24 +659,28 @@ export async function updateBedtimeStory(
   supabase: SupabaseClient,
   storyId: string,
   payload: BedtimeStoryPatch,
+  expectedUpdatedAt?: string,
 ): Promise<BedtimeStoryRecord> {
   const existing = await loadBedtimeStory(supabase, storyId);
+  if(expectedUpdatedAt && existing.updated_at!==expectedUpdatedAt)throw new LibraryValidationError("Library item changed in another session.");
   const merged = mergeBedtimeStoryPatch(existing, payload);
   const parsed = bedtimeStoryPayloadSchema.parse(merged);
   assertOrdinaryLibrarySaveAllowed(existing, payload, parsed);
   validateLibraryItem(parsed);
   await ensureUniqueSlug(supabase, parsed.slug, storyId);
-  const { error } = await supabase
-    .from("bedtime_stories")
-    .update(dbPayload(parsed))
-    .eq("id", storyId);
+  let query=supabase.from("bedtime_stories").update(dbPayload(parsed)).eq("id",storyId);
+  if(expectedUpdatedAt)query=query.eq("updated_at",expectedUpdatedAt);
+  const result=expectedUpdatedAt?await query.select("id").maybeSingle():await query;
+  const {error}=result;const data="data" in result?result.data:null;
+  if(expectedUpdatedAt&&!data&&!error)throw new LibraryValidationError("Library item changed in another session.");
 
   if (error) {
     throw new Error(`Failed to update bedtime story: ${error.message}`);
   }
 
 
-  await syncCategorySlugs(supabase, storyId, parsed.category_slugs);
+  const categoriesUnchanged = [...existing.category_slugs].sort().join(",") === [...parsed.category_slugs].sort().join(",");
+  if (!categoriesUnchanged) await syncCategorySlugs(supabase, storyId, parsed.category_slugs);
 
   return loadBedtimeStory(supabase, storyId);
 }

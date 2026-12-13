@@ -10,6 +10,7 @@ export default async function handler(req:NextApiRequest,res:NextApiResponse){
   if(req.method!=='GET'&&req.method!=='PUT')return res.status(405).json({error:'Method not allowed'});
   let session:Awaited<ReturnType<typeof requireCreativeStudioSession>>;
   try{session=await requireCreativeStudioSession(req,res)}catch(error){return res.status(getAdminSessionErrorStatus(error)).json({error:getAdminSessionErrorMessage(error)})}
+  if(req.method==='PUT')return res.status(410).json({error:'Legacy projects are read-only. Save a local copy.'});
   const storyId=typeof req.query.projectId==='string'?req.query.projectId:'';
   if(!/^[0-9a-f-]{36}$/.test(storyId))return res.status(400).json({error:'Invalid ID'});
   try{

@@ -1,7 +1,7 @@
 import { useRouter } from "next/router";
 import { useSupabaseClient } from "@supabase/auth-helpers-react";
 
-export function AdminLogout() {
+export function AdminLogout({label='Выйти'}:{label?:string}={}) {
   const supabaseClient = useSupabaseClient();
   const router = useRouter();
 
@@ -14,9 +14,9 @@ export function AdminLogout() {
     <button
       onClick={handleLogout}
       className="btn-logout"
-      title="Выйти"
+      title={label}
     >
-      Выйти
+      {label}
     </button>
   );
 }

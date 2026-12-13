@@ -10,6 +10,7 @@ export default async function handler(req:NextApiRequest,res:NextApiResponse){
   if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
   let session:Awaited<ReturnType<typeof requireCreativeStudioSession>>;
   try{session=await requireCreativeStudioSession(req,res)}catch(error){return res.status(getAdminSessionErrorStatus(error)).json({error:getAdminSessionErrorMessage(error)})}
+  if(req.method==='POST')return res.status(410).json({error:'Legacy projects are read-only. Use local workspace and minimal publication.'});
   const storyId=typeof req.query.projectId==='string'?req.query.projectId:'';
   try{
     const story=await loadBedtimeStory(session.supabase,storyId);

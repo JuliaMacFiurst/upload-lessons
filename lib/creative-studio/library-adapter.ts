@@ -1,12 +1,12 @@
 import { bedtimeStoryPayloadSchema, type BedtimeStoryPayload, type BedtimeStoryRecord } from '../bedtime-stories/types';
-import { resolveText, validateProject, type CreativeProject, type Page } from './core';
+import { isLayerVisible, resolveText, validateProject, type CreativeProject, type Page } from './core';
 
 export const STUDIO_LANGUAGES = ['ru','en','he'] as const;
 export type ExportedPage = { pageId:string; locale:typeof STUDIO_LANGUAGES[number]; key:string; url:string };
 
 export function librarySlug(project:CreativeProject){return project.library?.slug?.trim() || `creative-${project.id.slice(0,8)}`}
 export function pageText(project:CreativeProject,page:Page,locale:typeof STUDIO_LANGUAGES[number]){
-  return [...page.elements].filter(element=>element.visible&&element.kind==='text').sort((a,b)=>a.z-b.z)
+  return [...page.elements].filter(element=>isLayerVisible(page,element)&&element.kind==='text').sort((a,b)=>a.z-b.z)
     .map(element=>resolveText(project,element,locale).trim()).filter(Boolean).join('\n');
 }
 export function assertPublishable(project:CreativeProject,exports:ExportedPage[]){
@@ -18,7 +18,7 @@ export function assertPublishable(project:CreativeProject,exports:ExportedPage[]
     if(!project.library?.title[locale]?.trim()||!project.library.description[locale]?.trim())throw Error(`Missing ${locale.toUpperCase()} title or description`);
     for(const page of project.document.pages){
       for(const element of page.elements){
-        if(element.visible&&element.kind==='text'&&!resolveText(project,element,locale).trim())throw Error(`Missing ${locale.toUpperCase()} text on page ${page.id}`);
+        if(isLayerVisible(page,element)&&element.kind==='text'&&!resolveText(project,element,locale).trim())throw Error(`Missing ${locale.toUpperCase()} text on page ${page.id}`);
       }
       if(!exports.some(item=>item.pageId===page.id&&item.locale===locale&&item.url&&item.key))throw Error(`Missing ${locale.toUpperCase()} export for page ${page.id}`);
     }

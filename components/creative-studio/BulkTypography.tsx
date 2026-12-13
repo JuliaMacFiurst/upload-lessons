@@ -1,0 +1,21 @@
+import type {TypographyIntent,Locale} from '../../spikes/creative-studio-typography/src/contracts';
+import {authoredTypography,type Element} from '../../lib/creative-studio/core';
+import {studioFonts} from '../../lib/creative-studio/fonts';
+const copy={ru:{title:'Общая типографика',mixed:'Разные значения',selected:'Выбрано текстов',editable:'Доступно для изменения',font:'Шрифт',size:'Размер',mode:'Режим',color:'Цвет',weight:'Насыщенность',italic:'Курсив',line:'Межстрочный интервал',spacing:'Межбуквенный интервал',align:'Выравнивание',yes:'Да',no:'Нет',start:'Начало',center:'Центр',end:'Конец'},en:{title:'Shared typography',mixed:'Mixed values',selected:'Selected texts',editable:'Editable texts',font:'Font',size:'Size',mode:'Mode',color:'Color',weight:'Weight',italic:'Italic',line:'Line height',spacing:'Letter spacing',align:'Alignment',yes:'Yes',no:'No',start:'Start',center:'Center',end:'End'},he:{title:'טיפוגרפיה משותפת',mixed:'ערכים שונים',selected:'טקסטים שנבחרו',editable:'ניתנים לעריכה',font:'גופן',size:'גודל',mode:'מצב',color:'צבע',weight:'משקל',italic:'נטוי',line:'מרווח שורות',spacing:'מרווח אותיות',align:'יישור',yes:'כן',no:'לא',start:'התחלה',center:'מרכז',end:'סוף'}};
+export function BulkTypography({elements,locale,uiLocale,onChange}:{elements:Element[];locale:Locale;uiLocale:Locale;onChange:(patch:Partial<TypographyIntent>)=>void}){
+ const t=copy[uiLocale],texts=elements.filter(e=>e.kind==='text'),editable=texts.filter(e=>!e.locked),styles=editable.map(e=>authoredTypography(e,locale));
+ const common=<K extends keyof TypographyIntent>(key:K):TypographyIntent[K]|''=>{const values=styles.map(style=>key==='mode'?style.mode??'auto':style[key]);return values.length&&values.every(value=>value===values[0])?values[0] as TypographyIntent[K]:''};
+ const size=()=>{const values=styles.map(s=>s.mode==='manual'?s.fontPx??s.maxFontPx:s.maxFontPx);return values.length&&values.every(v=>v===values[0])?values[0]:''};
+ const number=(label:string,key:'lineHeight'|'letterSpacingPx'|'fontPx',min:number,max:number,step:number,value:number|'')=><label>{label}<input aria-label={`${t.title} · ${label}`} type="number" min={min} max={max} step={step} placeholder={t.mixed} value={value} onChange={e=>{const value=Number(e.target.value);if(e.target.value&&Number.isFinite(value)&&value>=min&&value<=max)onChange({[key]:value})}}/></label>;
+ const select=(label:string,value:string|number|undefined,options:Array<[string,string]>,change:(value:string)=>void)=><label>{label}<select aria-label={`${t.title} · ${label}`} value={value??''} onChange={e=>{if(e.target.value!=='')change(e.target.value)}}><option value="">{t.mixed}</option>{options.map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>;
+ return <fieldset data-bulk-typography><legend>{t.title}</legend><p>{t.selected}: {texts.length} · {t.editable}: {editable.length}</p><fieldset disabled={!editable.length} style={{border:0,padding:0,minWidth:0}}>
+ {select(t.font,common('fontFamily'),studioFonts.map(f=>[f.css,`${f.family} · ${f.locales.join('/').toUpperCase()}`]),value=>onChange({fontFamily:value}))}
+ {select(t.mode,common('mode'),[['auto','Auto Fit'],['manual','Manual']],value=>onChange({mode:value as 'auto'|'manual'}))}
+ {number(t.size,'fontPx',1,500,1,size())}
+ <label>{t.color}<input aria-label={`${t.title} · ${t.color}`} type="color" value={common('color')||'#202020'} onChange={e=>onChange({color:e.target.value})}/><input aria-label={`${t.title} · HEX`} key={common('color')||'mixed'} defaultValue={common('color')||''} placeholder={t.mixed} maxLength={7} onBlur={e=>{if(/^#[a-f0-9]{6}$/i.test(e.target.value))onChange({color:e.target.value})}}/></label>
+ {select(t.weight,common('fontWeight'),[400,500,600,700,800,900].map(n=>[String(n),String(n)]),value=>onChange({fontWeight:Number(value)}))}
+ {select(t.italic,common('italic')===''?'':common('italic')?'true':'false',[['true',t.yes],['false',t.no]],value=>onChange({italic:value==='true'}))}
+ {number(t.line,'lineHeight',.5,5,.1,common('lineHeight') as number|'')}{number(t.spacing,'letterSpacingPx',0,50,.1,common('letterSpacingPx') as number|'')}
+ {select(t.align,common('align'),[['start',t.start],['center',t.center],['end',t.end]],value=>onChange({align:value as TypographyIntent['align']}))}
+ </fieldset></fieldset>;
+}

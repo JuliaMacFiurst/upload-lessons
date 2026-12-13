@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } f
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+import { isPublicPage } from '../../lib/creative-studio/publication-contract';
 import { AdminLogout } from "../../components/AdminLogout";
 import { AdminTabs } from "../../components/AdminTabs";
 import { BedtimeStoryPreviewModal } from "../../components/admin/bedtime/BedtimeStoryPreviewModal";
@@ -1729,7 +1730,9 @@ export default function BedtimeStoriesAdminPage() {
                 </tr>
               ) : (
                 stories.map((story) => {
-                  const firstImageUrl = story.slides?.[0]?.image_url;
+                  const firstImageUrl = story.exported_image_urls?.['ru-01'] || story.slides?.[0]?.image_url || story.cover_image_url || story.media?.url;
+                  const sourceOnlyDraft=story.status==='draft'&&Boolean(story.creative_studio_owner_id)&&!firstImageUrl;
+                  const unfinishedPublication=story.status==='draft'&&!firstImageUrl&&story.slides.some(slide=>isPublicPage(slide.layers?.[0]));
                   const isCurrentlyEditing = activeStory.id === story.id;
                   return (
                     <tr key={story.id} style={{ background: isCurrentlyEditing ? "rgba(66, 153, 225, 0.08)" : undefined }}>
@@ -1763,7 +1766,7 @@ export default function BedtimeStoriesAdminPage() {
                         {story.title.en && story.title.ru && story.title.en !== story.title.ru ? (
                           <div style={{ fontSize: "0.8rem", color: "#718096" }}>{story.title.en}</div>
                         ) : null}
-                        <small style={{ color: "#a0aec0", display: "block" }}>{story.slug}</small>
+                        <small style={{ color: "#a0aec0", display: "block" }}>{story.slug}</small>{sourceOnlyDraft&&<small style={{display:"block",color:"#975a16"}}>Старый серверный проект: публичная композиция не опубликована</small>}{unfinishedPublication&&<small style={{display:"block",color:"#975a16"}}>Черновик публикации: загрузка WebP не завершена. В Library не отображается.</small>}
                       </td>
                       <td>
                         <span

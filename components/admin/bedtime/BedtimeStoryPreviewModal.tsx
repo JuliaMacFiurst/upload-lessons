@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { BedtimeStoryLanguage, BedtimeStoryRecord } from "../../../lib/bedtime-stories/types.ts";
+import { PublicationPage } from '../../creative-studio/PublicationPage';
+import { isPublicPage } from '../../../lib/creative-studio/publication-contract';
 import { getBedtimePreviewPages } from "../../../lib/bedtime-stories/preview.ts";
 
 export function BedtimeStoryPreviewModal({
@@ -20,6 +22,8 @@ export function BedtimeStoryPreviewModal({
 
   const pageCount = Math.max(1, pages.length);
   const currentPage = pages[pageIndex] || pages[0];
+  const sidecar=story.slides[pageIndex]?.layers?.[0];
+  const publicPage=isPublicPage(sidecar)?sidecar:null;
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -120,7 +124,7 @@ export function BedtimeStoryPreviewModal({
             style={{
               position: "relative",
               width: "100%",
-              aspectRatio: "4 / 5",
+              aspectRatio: publicPage?`${publicPage.width}/${publicPage.height}`:"4 / 5",
               background: "#ede5d8",
               borderRadius: 12,
               overflow: "hidden",
@@ -130,7 +134,7 @@ export function BedtimeStoryPreviewModal({
               border: "1px solid rgba(0,0,0,0.06)",
             }}
           >
-            {currentPage?.imageUrl ? (
+            {currentPage?.imageUrl&&publicPage ? <PublicationPage page={publicPage} locale={lang} imageUrl={currentPage.imageUrl}/> : currentPage?.imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={currentPage.imageUrl}
@@ -144,7 +148,7 @@ export function BedtimeStoryPreviewModal({
             )}
           </div>
 
-          {currentPage?.text ? (
+          {currentPage?.text&&!publicPage ? (
             <p
               style={{
                 marginTop: 12,

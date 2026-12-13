@@ -101,7 +101,7 @@ test("all admin API handlers use the guard or re-export a guarded handler", asyn
     const source = await readFile(new URL(entry, apiDirectory), "utf8");
     if (/export \{ default \} from /.test(source)) {
       assert.match(source, /from "\.\.\/translation\/(run|cancel|analyze)"/);
-    } else if (entry.startsWith('creative-studio/projects/')) {
+    } else if (entry.startsWith('creative-studio/projects/') || entry==='creative-studio/storage-info.ts') {
       assert.match(source, /requireCreativeStudioSession\(req,res\)/, entry);
     } else {
       assert.match(source, /requireAdminSession\(req, res\)/, entry);
