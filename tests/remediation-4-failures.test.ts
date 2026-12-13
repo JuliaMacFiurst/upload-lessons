@@ -4,6 +4,8 @@ import { generateGeographicSearchCandidates, sanitizeSearchTerm } from "../lib/s
 import { validateFactVerification, type ResearchFactV2 } from "../lib/server/mapContentWriter/v2Validator.ts";
 import { generateV2VerifiedCandidate } from "../lib/server/mapContentWriter/v2StoryGenerator.ts";
 
+import { mockV2Wikipedia } from "./fixtures/v2-wikipedia.ts";
+
 describe("V2 Remediation Regression Tests (4 Pilot Failures)", () => {
   test("1. Diacritic sanitization & Geographic term resolution for Sarïr Kalanshiyu", () => {
     const sanitized = sanitizeSearchTerm("Desert Sarïr Kalanshiyu");
@@ -38,7 +40,8 @@ describe("V2 Remediation Regression Tests (4 Pilot Failures)", () => {
     assert.equal(result.unverifiedClaims.length, 0);
   });
 
-  test("4. Full Candidate Generation for all 4 Remediated Target IDs", async () => {
+  test("4. Full Candidate Generation for all 4 Remediated Target IDs", async (t) => {
+    mockV2Wikipedia(t);
     const targets = [
       { id: "Desert Sarïr Kalanshiyu ar Ramli al Kabi", type: "physic" },
       { id: "Desert Simpson Desert", type: "physic" },

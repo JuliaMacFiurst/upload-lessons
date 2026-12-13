@@ -5,6 +5,8 @@ import { runV2RewriteBatch } from "../lib/server/mapContentWriter/rewriteRunner.
 import { generateV2VerifiedCandidate } from "../lib/server/mapContentWriter/v2StoryGenerator.ts";
 import { validateDomainSemantics, validateGenericness } from "../lib/server/mapContentWriter/v2Validator.ts";
 
+import { mockV2Wikipedia } from "./fixtures/v2-wikipedia.ts";
+
 // Mock Supabase client for unit test isolation
 function createMockSupabase(existingRows: any[] = []) {
   const mapStoriesStore = [...existingRows];
@@ -68,7 +70,7 @@ function createMockSupabase(existingRows: any[] = []) {
                     story_id: r.id,
                     map_type: r.type,
                     target_id: r.target_id,
-                    title_ru: r.target_id,
+                    title_ru: r.target_id === "Island Wrangel I." ? "остров Врангеля" : r.target_id,
                     current_content: r.content,
                     content_version: r.content_version,
                   })),
@@ -174,11 +176,12 @@ test("5. Orphan claim prevents DB insert", async () => {
   assert.equal(mockDb._getStore().length, 0);
 });
 
-test("6. Valid candidate persists story_sources", async () => {
+test("6. Valid candidate persists story_sources", async (t) => {
+  mockV2Wikipedia(t);
   const mockDb = createMockSupabase();
   const v2Cand = await generateV2VerifiedCandidate("physic", "Island Wrangel I.", "остров Врангеля");
 
-  assert.equal(v2Cand.isValid, true);
+  assert.equal(v2Cand.isValid, true, v2Cand.errors.join(", "));
   const res = await insertStagedAiDrafts([v2Cand], mockDb, { dryRunOnly: false });
   assert.equal(res.created, 1);
 
@@ -187,7 +190,8 @@ test("6. Valid candidate persists story_sources", async () => {
   assert.equal(inserted.story_sources.sources.length, 1);
 });
 
-test("7. Valid candidate persists source validation metadata", async () => {
+test("7. Valid candidate persists source validation metadata", async (t) => {
+  mockV2Wikipedia(t);
   const mockDb = createMockSupabase();
   const v2Cand = await generateV2VerifiedCandidate("physic", "Island Wrangel I.", "остров Врангеля");
 
@@ -215,7 +219,8 @@ test("9. Generic target-interchangeable story is rejected", () => {
   assert.equal(res.stopId, "STOP-GENERIC-01");
 });
 
-test("10. Rewrite does not modify old content before candidate passes", async () => {
+test("10. Rewrite does not modify old content before candidate passes", async (t) => {
+  mockV2Wikipedia(t);
   const oldRow = {
     id: 100,
     type: "physic",
@@ -234,7 +239,8 @@ test("10. Rewrite does not modify old content before candidate passes", async ()
   assert.equal(storeRow.needs_rewrite, true); // Unchanged!
 });
 
-test("11. Successful rewrite increments content_version", async () => {
+test("11. Successful rewrite increments content_version", async (t) => {
+  mockV2Wikipedia(t);
   const oldRow = {
     id: 100,
     type: "physic",
@@ -246,13 +252,14 @@ test("11. Successful rewrite increments content_version", async () => {
   const mockDb = createMockSupabase([oldRow]);
 
   const res = await runV2RewriteBatch(mockDb, { dryRunOnly: false });
-  assert.equal(res.rewritten, 1);
+  assert.equal(res.rewritten, 1, res.itemResults[0]?.errors?.join(", "));
 
   const storeRow = mockDb._getStore()[0];
   assert.equal(storeRow.content_version, 2);
 });
 
-test("12. Successful rewrite returns is_approved=false", async () => {
+test("12. Successful rewrite returns is_approved=false", async (t) => {
+  mockV2Wikipedia(t);
   const oldRow = {
     id: 100,
     type: "physic",
@@ -260,17 +267,19 @@ test("12. Successful rewrite returns is_approved=false", async () => {
     content: "Старый плохой текст.",
     content_version: 1,
     needs_rewrite: true,
+    is_approved: true,
   };
   const mockDb = createMockSupabase([oldRow]);
 
   const res = await runV2RewriteBatch(mockDb, { dryRunOnly: false });
-  assert.equal(res.rewritten, 1);
+  assert.equal(res.rewritten, 1, res.itemResults[0]?.errors?.join(", "));
 
   const storeRow = mockDb._getStore()[0];
   assert.equal(storeRow.is_approved, false);
 });
 
-test("13. Failed rewrite leaves existing row unchanged", async () => {
+test("13. Failed rewrite leaves existing row unchanged", async (t) => {
+  mockV2Wikipedia(t);
   const oldRow = {
     id: 100,
     type: "physic",
