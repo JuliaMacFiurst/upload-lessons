@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   TRANSLATION_CONTENT_TYPES,
   type TranslationContentType,
@@ -69,8 +69,21 @@ export function HumanTranslationQueue() {
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<HumanTranslationIdentity[]>([]);
+  const requestId = useRef(0);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const nextSearch = searchInput.trim();
+      if (nextSearch !== search) {
+        setPage(1);
+        setSearch(nextSearch);
+      }
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [searchInput, search]);
 
   const load = useCallback(async () => {
+    const currentRequest = ++requestId.current;
     setLoading(true);
     setError(null);
     const params = new URLSearchParams({
@@ -82,17 +95,19 @@ export function HumanTranslationQueue() {
     if (search) params.set("search", search);
     try {
       const response = await fetchJson<QueueResponse>(`/api/admin/translation/human-queue?${params}`);
+      if (currentRequest !== requestId.current) return;
       setData(response);
       if (response.page !== page) setPage(response.page);
     } catch (loadError) {
+      if (currentRequest !== requestId.current) return;
+      setData(null);
       setError(loadError instanceof Error ? loadError.message : String(loadError));
     } finally {
-      setLoading(false);
+      if (currentRequest === requestId.current) setLoading(false);
     }
   }, [contentType, page, pageSize, search, status]);
 
   useEffect(() => { void load(); }, [load]);
-  useEffect(() => { setPage(1); }, [contentType, pageSize, search, status]);
   useEffect(() => {
     const handleSaved = () => {
       setSelected([]);
@@ -150,6 +165,7 @@ export function HumanTranslationQueue() {
   };
 
   const summary = data?.summary;
+  const searchPending = searchInput.trim() !== search;
 
   return (
     <section className="translations-panel human-translation-queue">
@@ -169,7 +185,7 @@ export function HumanTranslationQueue() {
 
       <div className="human-translation-queue__filters">
         <label className="translations-label">Status
-          <select className="translations-input" value={status} onChange={(event) => setStatus(event.target.value as HumanTranslationStatusFilter)}>
+          <select className="translations-input" value={status} onChange={(event) => { setPage(1); setStatus(event.target.value as HumanTranslationStatusFilter); }}>
             <option value="needs_translation">Needs translation</option>
             <option value="missing_any">Missing any language</option>
             <option value="outdated_any">Outdated source</option>
@@ -179,17 +195,17 @@ export function HumanTranslationQueue() {
           </select>
         </label>
         <label className="translations-label">Content type
-          <select className="translations-input" value={contentType} onChange={(event) => setContentType(event.target.value as TranslationContentType | "")}>
+          <select className="translations-input" value={contentType} onChange={(event) => { setPage(1); setContentType(event.target.value as TranslationContentType | ""); }}>
             <option value="">All types</option>
             {TRANSLATION_CONTENT_TYPES.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>
         </label>
         <label className="translations-label">Rows
-          <select className="translations-input" value={pageSize} onChange={(event) => setPageSize(Number(event.target.value) as 25 | 50 | 100)}>
+          <select className="translations-input" value={pageSize} onChange={(event) => { setPage(1); setPageSize(Number(event.target.value) as 25 | 50 | 100); }}>
             <option value={25}>25</option><option value={50}>50</option><option value={100}>100</option>
           </select>
         </label>
-        <form className="human-translation-queue__search" onSubmit={(event) => { event.preventDefault(); setSearch(searchInput); }}>
+        <form className="human-translation-queue__search" onSubmit={(event) => { event.preventDefault(); setPage(1); setSearch(searchInput.trim()); }}>
           <label className="translations-label">Search
             <input className="translations-input" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Title, type or ID" />
           </label>
@@ -208,9 +224,10 @@ export function HumanTranslationQueue() {
 
       {error && <div className="translations-alert translations-alert--error">{error}</div>}
       {notice && <div className="translations-alert translations-alert--success">{notice}</div>}
-      {loading && <p className="translations-hint">Loading queue...</p>}
+      {(loading || searchPending) && <p className="translations-hint" role="status">Searching translations...</p>}
+      {!loading && !searchPending && !error && data?.total === 0 && <p className="translations-hint" role="status">Nothing found with the selected status and content type. Try All status or All types.</p>}
 
-      {!loading && data && (
+      {!loading && !searchPending && data && (
         <>
           <div className="human-translation-queue__table-wrap">
             <table className="human-translation-queue__table">

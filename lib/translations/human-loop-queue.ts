@@ -22,6 +22,7 @@ export type HumanTranslationSourceItem = {
   payload: unknown;
   sourceHash: string;
   characters: number;
+  searchText?: string;
 };
 
 export type HumanTranslationRow = {
@@ -33,6 +34,7 @@ export type HumanTranslationRow = {
   en_status: HumanTranslationLanguageStatus;
   he_status: HumanTranslationLanguageStatus;
   selectable: boolean;
+  search_text?: string;
 };
 
 export type HumanTranslationSummary = {
@@ -53,7 +55,15 @@ export type ExistingHumanTranslationRow = {
   content_id: string;
   language: "en" | "he";
   source_hash: string;
+  translation?: unknown;
 };
+
+function searchableText(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (Array.isArray(value)) return value.map(searchableText).join(" ");
+  if (value && typeof value === "object") return Object.values(value).map(searchableText).join(" ");
+  return "";
+}
 
 function identityKey(contentType: string, contentId: string): string {
   return `${contentType}\u0000${contentId}`;
@@ -113,6 +123,10 @@ export function buildHumanTranslationPopulation(
       en_status: enStatus,
       he_status: heStatus,
       selectable: enStatus !== "current" || heStatus !== "current",
+      search_text: [item.searchText, searchableText(item.payload),
+        searchableText(translationsByKey.get(translationKey(item.contentType, item.contentId, "en"))?.translation),
+        searchableText(translationsByKey.get(translationKey(item.contentType, item.contentId, "he"))?.translation),
+      ].join(" "),
     };
   });
 
@@ -160,7 +174,7 @@ export function filterAndPaginateHumanTranslationRows(
     if (params.contentType && row.content_type !== params.contentType) return false;
     if (!matchesStatus(row, params.status)) return false;
     if (!search) return true;
-    return `${row.content_type}\n${row.content_id}\n${row.title}`.toLocaleLowerCase().includes(search);
+    return `${row.content_type}\n${row.content_id}\n${row.title}\n${row.search_text ?? ""}`.toLocaleLowerCase().includes(search);
   });
   const totalPages = Math.max(1, Math.ceil(filtered.length / params.pageSize));
   const page = Math.min(Math.max(1, params.page), totalPages);

@@ -13,8 +13,9 @@ async function loadAllTranslationRows(supabase: SupabaseClient): Promise<Existin
   for (let from = 0; ; from += DB_PAGE_SIZE) {
     const { data, error } = await supabase
       .from("content_translations")
-      .select("content_type,content_id,language,source_hash")
+      .select("content_type,content_id,language,source_hash,translation")
       .in("language", [...HUMAN_TRANSLATION_LANGUAGES])
+      .order("id", { ascending: true })
       .range(from, from + DB_PAGE_SIZE - 1);
     if (error) throw new Error(`Failed to load content translations: ${error.message}`);
     const batch = (data ?? []) as ExistingHumanTranslationRow[];

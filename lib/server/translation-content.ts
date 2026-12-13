@@ -26,6 +26,7 @@ export type LoadedTranslationItem = {
   sourceHash: string;
   normalizedSource: string;
   characters: number;
+  searchText?: string;
 };
 
 type LessonRow = {
@@ -36,8 +37,26 @@ type LessonRow = {
 
 type MapStoryRow = {
   id: number;
+  target_id: string | null;
   content: string | null;
 };
+
+const SOURCE_PAGE_SIZE = 1000;
+
+async function loadAllRows<T>(
+  label: string,
+  queryPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>,
+): Promise<{ data: T[]; error: { message: string } | null }> {
+  const rows: T[] = [];
+  for (let from = 0; ; from += SOURCE_PAGE_SIZE) {
+    const { data, error } = await queryPage(from, from + SOURCE_PAGE_SIZE - 1);
+    if (error) throw new Error(`Failed to load ${label}: ${error.message}`);
+    const batch = data ?? [];
+    rows.push(...batch);
+    if (batch.length < SOURCE_PAGE_SIZE) break;
+  }
+  return { data: rows, error: null };
+}
 
 type ArtworkRow = {
   id: string;
@@ -337,7 +356,8 @@ function getStepText(step: StoryStepRow | undefined): string {
 }
 
 export async function analyzeLessons(supabase: SupabaseClient): Promise<LoadedTranslationItem[]> {
-  const { data, error } = await supabase.from("lessons").select("id,title,steps");
+  const { data, error } = await loadAllRows<LessonRow>("lessons", (from, to) =>
+    supabase.from("lessons").select("id,title,steps").order("id").range(from, to));
 
   if (error) {
     throw new Error(`Failed to load lessons: ${error.message}`);
@@ -349,19 +369,17 @@ export async function analyzeLessons(supabase: SupabaseClient): Promise<LoadedTr
 }
 
 export async function analyzeMapStories(supabase: SupabaseClient): Promise<LoadedTranslationItem[]> {
-  const { data, error } = await supabase.from("map_stories").select("id,content");
-
-  if (error) {
-    throw new Error(`Failed to load map_stories: ${error.message}`);
-  }
-
-  return ((data as MapStoryRow[] | null) ?? []).map((row) =>
-    createLoadedTranslationItem("map_story", String(row.id), normalizeMapStorySource(row)),
-  );
+  const { data: rows } = await loadAllRows<MapStoryRow>("map_stories", (from, to) =>
+    supabase.from("map_stories").select("id,target_id,content").order("id").range(from, to));
+  return rows.map((row) => ({
+    ...createLoadedTranslationItem("map_story", String(row.id), normalizeMapStorySource(row)),
+    searchText: row.target_id ?? "",
+  }));
 }
 
 export async function analyzeArtworks(supabase: SupabaseClient): Promise<LoadedTranslationItem[]> {
-  const { data, error } = await supabase.from("artworks").select("id,title,description");
+  const { data, error } = await loadAllRows<ArtworkRow>("artworks", (from, to) =>
+    supabase.from("artworks").select("id,title,description").order("id").range(from, to));
 
   if (error) {
     throw new Error(`Failed to load artworks: ${error.message}`);
@@ -375,13 +393,11 @@ export async function analyzeArtworks(supabase: SupabaseClient): Promise<LoadedT
 export async function analyzeBooks(supabase: SupabaseClient): Promise<LoadedTranslationItem[]> {
   const [booksRes, linksRes, categoriesRes, explanationsRes, testsRes, modes] =
     await Promise.all([
-      supabase.from("books").select("id,title,author,description"),
-      supabase.from("book_categories").select("book_id,category_id"),
-      supabase.from("categories").select("id,name"),
-      supabase.from("book_explanations").select("book_id,mode_id,slides"),
-      supabase.from("book_tests").select("book_id,title,quiz,sort_order").order("sort_order", {
-        ascending: true,
-      }),
+      loadAllRows<BookRow>("books", (from, to) => supabase.from("books").select("id,title,author,description").order("id").range(from, to)),
+      loadAllRows<BookCategoryRow>("book categories", (from, to) => supabase.from("book_categories").select("book_id,category_id").order("book_id").order("category_id").range(from, to)),
+      loadAllRows<CategoryRow>("categories", (from, to) => supabase.from("categories").select("id,name").order("id").range(from, to)),
+      loadAllRows<BookExplanationRow>("book explanations", (from, to) => supabase.from("book_explanations").select("book_id,mode_id,slides").order("book_id").order("mode_id").range(from, to)),
+      loadAllRows<BookTestRow>("book tests", (from, to) => supabase.from("book_tests").select("book_id,title,quiz,sort_order").order("book_id").order("sort_order").range(from, to)),
       loadExplanationModes(supabase),
     ]);
 
@@ -476,24 +492,11 @@ export async function analyzeBooks(supabase: SupabaseClient): Promise<LoadedTran
 
 export async function analyzeStories(supabase: SupabaseClient): Promise<LoadedTranslationItem[]> {
   const [templatesRes, stepsRes, choicesRes, fragmentsRes, submissionsRes] = await Promise.all([
-    supabase.from("story_templates").select("id,hero_name"),
-    supabase
-      .from("story_steps")
-      .select("id,template_id,step_key,question,narration,sort_order")
-      .order("sort_order", { ascending: true }),
-    supabase
-      .from("story_choices")
-      .select("id,step_id,text,short_text,sort_order")
-      .order("sort_order", { ascending: true }),
-    supabase
-      .from("story_fragments")
-      .select("id,template_id,step_key,choice_id,text,sort_order")
-      .order("sort_order", { ascending: true }),
-    supabase
-      .from("user_story_submissions")
-      .select("id,hero_name,assembled_story")
-      .eq("status", "approved")
-      .order("created_at", { ascending: false }),
+    loadAllRows<StoryTemplateRow>("story templates", (from, to) => supabase.from("story_templates").select("id,hero_name").order("id").range(from, to)),
+    loadAllRows<StoryStepRow>("story steps", (from, to) => supabase.from("story_steps").select("id,template_id,step_key,question,narration,sort_order").order("sort_order").order("id").range(from, to)),
+    loadAllRows<StoryChoiceRow>("story choices", (from, to) => supabase.from("story_choices").select("id,step_id,text,short_text,sort_order").order("sort_order").order("id").range(from, to)),
+    loadAllRows<StoryFragmentRow>("story fragments", (from, to) => supabase.from("story_fragments").select("id,template_id,step_key,choice_id,text,sort_order").order("sort_order").order("id").range(from, to)),
+    loadAllRows<StorySubmissionRow>("story submissions", (from, to) => supabase.from("user_story_submissions").select("id,hero_name,assembled_story").eq("status", "approved").order("created_at", { ascending: false }).order("id").range(from, to)),
   ]);
 
   if (templatesRes.error) {
@@ -610,19 +613,10 @@ export async function analyzeStories(supabase: SupabaseClient): Promise<LoadedTr
 
 export async function analyzeParrotMusicStyles(supabase: SupabaseClient): Promise<LoadedTranslationItem[]> {
   const [stylesRes, presetsRes, variantsRes, slidesRes] = await Promise.all([
-    supabase.from("parrot_music_styles").select("id,title,description"),
-    supabase
-      .from("parrot_music_style_presets")
-      .select("id,style_id,preset_key,title,sort_order")
-      .order("sort_order", { ascending: true, nullsFirst: false }),
-    supabase
-      .from("parrot_music_style_variants")
-      .select("preset_id,variant_key,title,sort_order")
-      .order("sort_order", { ascending: true, nullsFirst: false }),
-    supabase
-      .from("parrot_music_style_slides")
-      .select("style_id,slide_order,text")
-      .order("slide_order", { ascending: true }),
+    loadAllRows<ParrotMusicStyleRow>("parrot music styles", (from, to) => supabase.from("parrot_music_styles").select("id,title,description").order("id").range(from, to)),
+    loadAllRows<ParrotMusicStylePresetRow>("parrot music style presets", (from, to) => supabase.from("parrot_music_style_presets").select("id,style_id,preset_key,title,sort_order").order("sort_order", { nullsFirst: false }).order("id").range(from, to)),
+    loadAllRows<ParrotMusicStyleVariantRow>("parrot music style variants", (from, to) => supabase.from("parrot_music_style_variants").select("preset_id,variant_key,title,sort_order").order("sort_order", { nullsFirst: false }).order("preset_id").order("variant_key").range(from, to)),
+    loadAllRows<ParrotMusicStyleSlideRow>("parrot music style slides", (from, to) => supabase.from("parrot_music_style_slides").select("style_id,slide_order,text").order("style_id").order("slide_order").range(from, to)),
   ]);
 
   if (stylesRes.error) {

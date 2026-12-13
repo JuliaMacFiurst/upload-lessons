@@ -68,8 +68,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         contentType,
         search,
       });
+      const visibleItems = page.items.map((item) => {
+        const visible = { ...item };
+        delete visible.search_text;
+        return visible;
+      });
       res.setHeader("Cache-Control", "no-store");
-      return res.status(200).json({ ...page, summary: population.summary });
+      return res.status(200).json({ ...page, items: visibleItems, summary: population.summary });
     }
 
     if (req.method === "POST") {
